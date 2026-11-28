@@ -1,1 +1,60 @@
-LyoqCiAqIOe9keermeWtl+S9k+ebuOWFs+mFjee9rgogKgogKi8KbW9kdWxlLmV4cG9ydHMgPSB7CiAgLy8gU1RBUlQgKioqKioqKioqKioq572R56uZ5a2X5L2TKioqKioqKioqKioqKioqKioKICAvLyBbJ2ZvbnQtc2VyaWYnLCdmb250LXNhbnMnXSDkuKTnp43lj6/pgInvvIzliIbliKvmmK/ooaznur/lkozml6Dooaznur86IOWPguiAgyBodHRwczovL3d3dy5qaWFuc2h1LmNvbS9wLzU1ZTQxMGJkMjExNQogIC8vIOWQjumdouepuuagvOmalOW8gOeahGZvbnQtbGlnaHTnmoTlrZfkvZPnspfnu4bvvIznlZnnqbrmmK/pu5jorqTnspfnu4bvvJvlj4LogIMgaHR0cHM6Ly93d3cudGFpbHdpbmRjc3MuY24vZG9jcy9mb250LXdlaWdodAogIEZPTlRfU1RZTEU6IHByb2Nlc3MuZW52Lk5FWFRfUFVCTElDX0ZPTlRfU1RZTEUgfHwgJ2ZvbnQtc2FucyBmb250LWxpZ2h0JywKICAvLyDlrZfkvZNDU1Mg5L6L5aaCIGh0dHBzOi8vbnBtLmVsZW1lY2RuLmNvbS9seGd3LXdlbmthaS13ZWJmb250QDEuNi4wL3N0eWxlLmNzcwogIEZPTlRfVVJMOiBbCiAgICAnaHR0cHM6Ly9ucG0uZWxlbWVjZG4uY29tL2x4Z3ctd2Vua2FpLXdlYmZvbnRAMS42LjAvc3R5bGUuY3NzJywKICAgICdodHRwczovL2ZvbnRzLmdvb2dsZWFwaXMuY29tL2Nzcz9mYW1pbHk9Qml0dGVyOjMwMCw0MDAsNzAwJmRpc3BsYXk9c3dhcCcsCiAgICAnaHR0cHM6Ly9mb250cy5nb29nbGVhcGlzLmNvbS9jc3MyP2ZhbWlseT1Ob3RvK1NhbnMrU0M6d2dodEAzMDA7NDAwOzUwMDs3MDAmZGlzcGxheT1zd2FwJywKICAgICdodHRwczovL2ZvbnRzLmdvb2dsZWFwaXMuY29tL2NzczI/ZmFtaWx5PU5vdG8rU2VyaWYrU0M6d2dodEAzMDA7NDAwOzUwMDs3MDAmZGlzcGxheT1zd2FwJwogIF0sCgogIC8vIOWtl+S9k+S8mOWMlumFjee9rgogIEZPTlRfRElTUExBWTogcHJvY2Vzcy5lbnYuTkVYVF9QVUJMSUNfRk9OVF9ESVNQTEFZIHx8ICdzd2FwJywKICBGT05UX1BSRUxPQUQ6IHByb2Nlc3MuZW52Lk5FWFRfUFVCTElDX0ZPTlRfUFJFTE9BRCB8fCB0cnVlLAogIEZPTlRfU1VCU0VUOiBwcm9jZXNzLmVudi5ORVhUX1BVQkxJQ19GT05UX1NVQlNFVCB8fCAnY2hpbmVzZS1zaW1wbGlmaWVkJywKICAvLyDml6Dooaznur/lrZfkvZMg5L6L5aaCJyJMWEdXIFdlbkthaSInCiAgRk9OVF9TQU5TOiBbCiAgICAnIkxYR1cgV2VuS2FpIicsCiAgICAnIlBpbmdGYW5nIFNDIicsCiAgICAnLWFwcGxlLXN5c3RlbScsCiAgICAnQmxpbmtNYWNTeXN0ZW1Gb250JywKICAgICciSGlyYWdpbm8gU2FucyBHQiInLAogICAgJyJNaWNyb3NvZnQgWWFIZWkiJywKICAgICciU2Vnb2UgVUkgRW1vamkiJywKICAgICciU2Vnb2UgVUkgU3ltYm9sIicsCiAgICAnIlNlZ29lIFVJIicsCiAgICAnIk5vdG8gU2FucyBTQyInLAogICAgJ0hhcm1vbnlPU19SZWd1bGFyJywKICAgICciSGVsdmV0aWNhIE5ldWUiJywKICAgICdIZWx2ZXRpY2EnLAogICAgJyJTb3VyY2UgSGFuIFNhbnMgU0MiJywKICAgICdBcmlhbCcsCiAgICAnc2Fucy1zZXJpZicsCiAgICAnIkFwcGxlIENvbG9yIEVtb2ppIicKICBdLAogIC8vIOihrOe6v+Wtl+S9kyDkvovlpoInIkxYR1cgV2VuS2FpIicKICBGT05UX1NFUklGOiBbCiAgICAnIkxYR1cgV2VuS2FpIicsCiAgICAnQml0dGVyJywKICAgICciTm90byBTZXJpZiBTQyInLAogICAgJ1NpbVN1bicsCiAgICAnIlRpbWVzIE5ldyBSb21hbiInLAogICAgJ1RpbWVzJywKICAgICdzZXJpZicsCiAgICAnIlNlZ29lIFVJIEVtb2ppIicsCiAgICAnIlNlZ29lIFVJIFN5bWJvbCInLAogICAgJyJBcHBsZSBDb2xvciBFbW9qaSInCiAgXSwKICBGT05UX0FXRVNPTUU6CiAgICBwcm9jZXNzLmVudi5ORVhUX1BVQkxJQ19GT05UX0FXRVNPTUVfUEFUSCB8fAogICAgJy92ZW5kb3IvZm9udGF3ZXNvbWUvY3NzL2FsbC5taW4uY3NzJyAvLyBmb250LWF3ZXNvbWUg5a2X5L2T5Zu+5qCH5Zyw5Z2AOyDlj6/pgIkgL2Nzcy9hbGwubWluLmNzcyDvvIwgaHR0cHM6Ly9sZjktY2RuLXRvcy5ieXRlY2RudHAuY29tL2Nkbi9leHBpcmUtMS1NL2ZvbnQtYXdlc29tZS82LjAuMC9jc3MvYWxsLm1pbi5jc3MKCiAgLy8gRU5EICoqKioqKioqKioqKue9keermeWtl+S9kyoqKioqKioqKioqKioqKioqCn0K
+/**
+ * 网站字体相关配置
+ *
+ */
+module.exports = {
+  // START ************网站字体*****************
+  // ['font-serif','font-sans'] 两种可选，分别是衬线和无衬线: 参考 https://www.jianshu.com/p/55e410bd2115
+  // 后面空格隔开的font-light的字体粗细，留空是默认粗细；参考 https://www.tailwindcss.cn/docs/font-weight
+  FONT_STYLE: process.env.NEXT_PUBLIC_FONT_STYLE || 'font-sans font-light',
+  // 字体CSS 例如 https://npm.elemecdn.com/lxgw-wenkai-webfont@1.6.0/style.css
+  FONT_URL: [
+    'https://npm.elemecdn.com/lxgw-wenkai-webfont@1.6.0/style.css',
+    'https://fonts.googleapis.com/css?family=Bitter:300,400,700&display=swap',
+    'https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap',
+    'https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500;700&display=swap'
+  ],
+
+  // 字体优化配置
+  FONT_DISPLAY: process.env.NEXT_PUBLIC_FONT_DISPLAY || 'swap',
+  FONT_PRELOAD: process.env.NEXT_PUBLIC_FONT_PRELOAD || true,
+  FONT_SUBSET: process.env.NEXT_PUBLIC_FONT_SUBSET || 'chinese-simplified',
+  // 无衬线字体 例如'"LXGW WenKai"'
+  FONT_SANS: [
+    '"LXGW WenKai"',
+    '"PingFang SC"',
+    '-apple-system',
+    'BlinkMacSystemFont',
+    '"Hiragino Sans GB"',
+    '"Microsoft YaHei"',
+    '"Segoe UI Emoji"',
+    '"Segoe UI Symbol"',
+    '"Segoe UI"',
+    '"Noto Sans SC"',
+    'HarmonyOS_Regular',
+    '"Helvetica Neue"',
+    'Helvetica',
+    '"Source Han Sans SC"',
+    'Arial',
+    'sans-serif',
+    '"Apple Color Emoji"'
+  ],
+  // 衬线字体 例如'"LXGW WenKai"'
+  FONT_SERIF: [
+    '"LXGW WenKai"',
+    'Bitter',
+    '"Noto Serif SC"',
+    'SimSun',
+    '"Times New Roman"',
+    'Times',
+    'serif',
+    '"Segoe UI Emoji"',
+    '"Segoe UI Symbol"',
+    '"Apple Color Emoji"'
+  ],
+  FONT_AWESOME:
+    process.env.NEXT_PUBLIC_FONT_AWESOME_PATH ||
+    '/vendor/fontawesome/css/all.min.css' // font-awesome 字体图标地址; 可选 /css/all.min.css ， https://lf9-cdn-tos.bytecdntp.com/cdn/expire-1-M/font-awesome/6.0.0/css/all.min.css
+
+  // END ************网站字体*****************
+}
