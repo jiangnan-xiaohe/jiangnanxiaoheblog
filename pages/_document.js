@@ -102,6 +102,29 @@ class MyDocument extends Document {
             </>
           )}
 
+          {/* 网站字体：直接以 link 引入，不走 WebFontLoader（备份 FONT_URL 数组原样恢复，含霞鹜文楷 + Bitter + Noto） */}
+          {Array.isArray(BLOG.FONT_URL)
+            ? BLOG.FONT_URL.filter(Boolean).map(url => (
+                <link key={url} rel='stylesheet' href={url} />
+              ))
+            : BLOG.FONT_URL && (
+                <link rel='stylesheet' href={BLOG.FONT_URL} />
+              )}
+          {/* 霞鹜文楷粗体：字体包 style.css 里 @import 的 lxgwenkai-bold.css 是 404（文件名少了个 w），单独补正确的 lxgwwenkai-bold.css，否则粗体标题回落到系统字体 */}
+          {(Array.isArray(BLOG.FONT_URL)
+            ? BLOG.FONT_URL
+            : [BLOG.FONT_URL]
+          ).some(
+            url =>
+              typeof url === 'string' &&
+              url.includes('lxgw-wenkai-webfont')
+          ) && (
+            <link
+              rel='stylesheet'
+              href='https://npm.elemecdn.com/lxgw-wenkai-webfont@1.6.0/lxgwwenkai-bold.css'
+            />
+          )}
+
           {/* 预先设置深色模式，避免闪烁 */}
           <script dangerouslySetInnerHTML={{ __html: darkModeScript }} />
         </Head>
