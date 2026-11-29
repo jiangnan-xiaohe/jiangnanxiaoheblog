@@ -22,7 +22,7 @@ export default function PostHeader({ post, siteInfo, isDarkMode, lock }) {
   return (
     <div
       id='post-bg'
-      className='md:mb-0 -mb-5 w-full h-[24rem] md:h-[30rem] relative md:flex-shrink-0 overflow-hidden bg-cover bg-center bg-no-repeat z-10'
+      className='md:mb-0 -mb-5 w-full min-h-[20rem] md:min-h-[30rem] relative md:flex-shrink-0 overflow-hidden bg-cover bg-center bg-no-repeat z-10'
       style={{
         '--heo-post-bg-accent': isDarkMode
           ? 'var(--heo-color-accent)'
@@ -42,7 +42,7 @@ export default function PostHeader({ post, siteInfo, isDarkMode, lock }) {
       `}</style>
 
       <div
-        className='absolute top-0 w-full h-full py-10 flex justify-center items-center'
+        className='relative md:absolute md:top-0 w-full min-h-[20rem] md:min-h-[30rem] md:h-full py-10 flex justify-center items-center'
         style={{ backgroundColor: 'var(--heo-post-bg-accent)' }}>
         {/* 文章背景图 */}
         <div
@@ -50,7 +50,7 @@ export default function PostHeader({ post, siteInfo, isDarkMode, lock }) {
           style={{
             filter: 'blur(15px)'
           }}
-          className='coverdiv lg:opacity-50 lg:translate-x-96 lg:rotate-12'>
+          className='coverdiv absolute inset-0 lg:static lg:opacity-50 lg:translate-x-96 lg:rotate-12'>
           <LazyImage
             id='post-cover'
             className='w-full h-full object-cover max-h-[50rem] min-w-[50vw] min-h-[20rem]'
@@ -61,7 +61,7 @@ export default function PostHeader({ post, siteInfo, isDarkMode, lock }) {
         {/* 文章文字描述 */}
         <div
           id='post-info'
-          className='absolute top-32 md:top-48 z-10 flex flex-col space-y-4 lg:-mt-12 w-full max-w-[86rem] px-5'>
+          className='relative md:absolute md:top-48 z-10 flex flex-col space-y-4 lg:-mt-12 w-full max-w-[86rem] px-5'>
           {/* 分类+标签 */}
           <div className='flex justify-center md:justify-start items-center gap-4'>
             {post.category && (
