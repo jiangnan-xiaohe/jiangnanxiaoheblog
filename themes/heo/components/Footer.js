@@ -37,15 +37,15 @@ const Footer = () => {
       >
         <div id='footer-bottom-left' className='text-center lg:text-start'>
           <PoweredBy />
-          <div className='flex gap-x-1'>
+          <div className='flex flex-wrap justify-center lg:justify-start gap-x-1'>
             <CopyRightDate />
             <a
               href={'/about'}
-              className='underline font-semibold dark:text-gray-300 '
+              className='underline font-semibold dark:text-gray-300 whitespace-nowrap'
             >
               {siteConfig('AUTHOR')}
             </a>
-            {BIO && <span className='mx-1'> | {BIO}</span>}
+            {BIO && <span className='mx-1 whitespace-nowrap'>| {BIO}</span>}
           </div>
         </div>
 
