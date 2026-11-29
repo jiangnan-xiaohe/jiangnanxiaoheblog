@@ -22,7 +22,7 @@ export default function PostHeader({ post, siteInfo, isDarkMode, lock }) {
   return (
     <div
       id='post-bg'
-      className='md:mb-0 -mb-5 w-full h-[30rem] relative md:flex-shrink-0 overflow-hidden bg-cover bg-center bg-no-repeat z-10'
+      className='md:mb-0 -mb-5 w-full h-[24rem] md:h-[30rem] relative md:flex-shrink-0 overflow-hidden bg-cover bg-center bg-no-repeat z-10'
       style={{
         '--heo-post-bg-accent': isDarkMode
           ? 'var(--heo-color-accent)'
@@ -61,7 +61,7 @@ export default function PostHeader({ post, siteInfo, isDarkMode, lock }) {
         {/* 文章文字描述 */}
         <div
           id='post-info'
-          className='absolute top-48 z-10 flex flex-col space-y-4 lg:-mt-12 w-full max-w-[86rem] px-5'>
+          className='absolute top-32 md:top-48 z-10 flex flex-col space-y-4 lg:-mt-12 w-full max-w-[86rem] px-5'>
           {/* 分类+标签 */}
           <div className='flex justify-center md:justify-start items-center gap-4'>
             {post.category && (
@@ -122,14 +122,14 @@ export default function PostHeader({ post, siteInfo, isDarkMode, lock }) {
                   <SmartLink
                     href={`/archive#${formatDateFmt(post?.publishDate, 'yyyy-MM')}`}
                     passHref
-                    className='pl-1 mr-2 cursor-pointer hover:underline'>
+                    className='pl-1 mr-2 cursor-pointer hover:underline whitespace-nowrap'>
                     <i className='fa-regular fa-calendar'></i>{' '}
                     {post?.publishDay}
                   </SmartLink>
                 </>
               )}
 
-              <div className='pl-1 mr-2'>
+              <div className='pl-1 mr-2 whitespace-nowrap'>
                 <i className='fa-regular fa-calendar-check'></i>{' '}
                 {post.lastEditedDay}
               </div>
