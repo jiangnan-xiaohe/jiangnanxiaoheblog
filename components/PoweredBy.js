@@ -10,7 +10,7 @@ export default function PoweredBy(props) {
       <span className='mr-1'>Powered by</span>
       <a
         href='https://jiangnanxiaohe.com/about'
-        className='underline justify-start'>
+        className='underline justify-start whitespace-nowrap'>
         JIANGNANXIAOHE {siteConfig('VERSION')}
       </a>
       .
