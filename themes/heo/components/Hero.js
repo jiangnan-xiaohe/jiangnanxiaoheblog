@@ -136,7 +136,7 @@ function TagsGroupBar() {
                   'tags-group-icon w-28 h-28 rounded-3xl flex items-center justify-center text-white text-lg font-bold shadow-md'
                 }>
                 <LazyImage
-                  priority={true}
+                  priority={false} /* 装饰性滚动图标，不预加载：之前 24 个 high 优先预加载在抢首屏资源，且 banner 在 xl 以下根本不显示 */
                   src={g.img_1}
                   title={g.title_1}
                   className='w-2/3 hidden xl:block'
@@ -148,7 +148,7 @@ function TagsGroupBar() {
                   'tags-group-icon  mt-5 w-28 h-28 rounded-3xl flex items-center justify-center text-white text-lg font-bold shadow-md'
                 }>
                 <LazyImage
-                  priority={true}
+                  priority={false} /* 装饰性滚动图标，不预加载：之前 24 个 high 优先预加载在抢首屏资源，且 banner 在 xl 以下根本不显示 */
                   src={g.img_2}
                   title={g.title_2}
                   className='w-2/3 hidden xl:block'

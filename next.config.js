@@ -207,7 +207,7 @@ const nextConfig = {
   generateEtags: true,
 
   // 构建优化
-  swcMinify: true,
+  // 注：Next 15 已默认 SWC 压缩，swcMinify 选项已废弃，移除以消除构建警告。
   modularizeImports: {
     '@heroicons/react/24/outline': {
       transform: '@heroicons/react/24/outline/{{member}}'

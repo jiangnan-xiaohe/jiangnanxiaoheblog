@@ -102,14 +102,44 @@ class MyDocument extends Document {
             </>
           )}
 
-          {/* 网站字体：直接以 link 引入，不走 WebFontLoader（备份 FONT_URL 数组原样恢复，含霞鹜文楷 + Bitter + Noto） */}
+          {/* 网站字体：异步加载，不阻塞首屏渲染。做法：先 preload 取回 CSS 文件，
+              等 window load 后再把 rel 切成 stylesheet（文件已在缓存里，切换是即时的，最终字体不变）。
+              之前 5 个外部字体样式表（含 105KB 的文楷粗体，实测 1.8s）都是 render-blocking。
+              不用 media=print + onLoad 的写法，避免 CSS 在 React 水合前加载完导致 onLoad 丢失、字体一直不生效。 */}
+          <link rel='preconnect' href='https://fonts.googleapis.com' />
+          <link
+            rel='preconnect'
+            href='https://fonts.gstatic.com'
+            crossOrigin='anonymous'
+          />
+          <link rel='preconnect' href='https://npm.elemecdn.com' />
           {Array.isArray(BLOG.FONT_URL)
             ? BLOG.FONT_URL.filter(Boolean).map(url => (
-                <link key={url} rel='stylesheet' href={url} />
+                <link
+                  key={url}
+                  rel='preload'
+                  as='style'
+                  href={url}
+                  data-font-async='true'
+                />
               ))
             : BLOG.FONT_URL && (
-                <link rel='stylesheet' href={BLOG.FONT_URL} />
+                <link
+                  rel='preload'
+                  as='style'
+                  href={BLOG.FONT_URL}
+                  data-font-async='true'
+                />
               )}
+          <noscript>
+            {Array.isArray(BLOG.FONT_URL)
+              ? BLOG.FONT_URL.filter(Boolean).map(url => (
+                  <link key={url} rel='stylesheet' href={url} />
+                ))
+              : BLOG.FONT_URL && (
+                  <link rel='stylesheet' href={BLOG.FONT_URL} />
+                )}
+          </noscript>
           {/* 霞鹜文楷粗体：字体包 style.css 里 @import 的 lxgwenkai-bold.css 是 404（文件名少了个 w），单独补正确的 lxgwwenkai-bold.css，否则粗体标题回落到系统字体 */}
           {(Array.isArray(BLOG.FONT_URL)
             ? BLOG.FONT_URL
@@ -120,10 +150,20 @@ class MyDocument extends Document {
               url.includes('lxgw-wenkai-webfont')
           ) && (
             <link
-              rel='stylesheet'
+              rel='preload'
+              as='style'
               href='https://npm.elemecdn.com/lxgw-wenkai-webfont@1.6.0/lxgwwenkai-bold.css'
+              data-font-async='true'
             />
           )}
+
+          {/* 字体样式表在页面 load 后生效（见上方注释）；load 已触发时立即生效 */}
+          <script
+            dangerouslySetInnerHTML={{
+              __html:
+                "function __applyAsyncFonts(){document.querySelectorAll('link[data-font-async]').forEach(function(l){l.rel='stylesheet'})}if(document.readyState==='complete'){__applyAsyncFonts()}else{window.addEventListener('load',__applyAsyncFonts)}setTimeout(__applyAsyncFonts,2500)"
+            }}
+          />
 
           {/* 预先设置深色模式，避免闪烁 */}
           <script dangerouslySetInnerHTML={{ __html: darkModeScript }} />
