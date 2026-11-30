@@ -44,7 +44,7 @@ const SEO = props => {
           WebFont.load({
             custom: {
               // families: ['"LXGW WenKai"'],
-              urls: webFontUrl
+              urls: Array.isArray(webFontUrl) ? webFontUrl : [webFontUrl] // FONT_URL 可能是单个字符串（NEXT_PUBLIC_FONT_URL opt-in），WebFontLoader 要数组
             }
           })
         }
