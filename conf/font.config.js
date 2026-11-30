@@ -8,12 +8,17 @@ module.exports = {
   // 后面空格隔开的font-light的字体粗细，留空是默认粗细；参考 https://www.tailwindcss.cn/docs/font-weight
   FONT_STYLE: process.env.NEXT_PUBLIC_FONT_STYLE || 'font-sans font-light',
   // 字体CSS 例如 https://npm.elemecdn.com/lxgw-wenkai-webfont@1.6.0/style.css
-  FONT_URL: [
-    'https://npm.elemecdn.com/lxgw-wenkai-webfont@1.6.0/style.css',
-    'https://fonts.googleapis.com/css?family=Bitter:300,400,700&display=swap',
-    'https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap',
-    'https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500;700&display=swap'
-  ],
+  // 默认不再加载 Noto Sans SC / Noto Serif SC 这两个大型中文字体：
+  // 它们走 Google Fonts，每个都是 MB 级的 woff2 分包，首屏代价大。
+  // 正文首选霞鹜文楷（上面第一个），中文回落到系统字体（PingFang / 微软雅黑等），
+  // 衬线英文保留小巧的 Bitter。FONT_SANS / FONT_SERIF 里的 Noto 只是字体名回落，不会下载。
+  // 如需某个字体，用 NEXT_PUBLIC_FONT_URL 单独指定一个 URL 加入（opt-in）。
+  FONT_URL:
+    process.env.NEXT_PUBLIC_FONT_URL ||
+    [
+      'https://npm.elemecdn.com/lxgw-wenkai-webfont@1.6.0/style.css',
+      'https://fonts.googleapis.com/css?family=Bitter:300,400,700&display=swap'
+    ],
 
   // 字体优化配置
   FONT_DISPLAY: process.env.NEXT_PUBLIC_FONT_DISPLAY || 'swap',
