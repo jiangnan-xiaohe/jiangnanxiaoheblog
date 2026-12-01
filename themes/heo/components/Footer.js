@@ -45,6 +45,13 @@ const Footer = () => {
             >
               {siteConfig('AUTHOR')}
             </a>
+            <span className='mx-1 whitespace-nowrap'>|</span>
+            <a
+              href={'/consulting'}
+              className='underline font-semibold dark:text-gray-300 whitespace-nowrap'
+            >
+              咨询服务
+            </a>
             {BIO && <span className='mx-1 whitespace-nowrap'>| {BIO}</span>}
           </div>
         </div>
