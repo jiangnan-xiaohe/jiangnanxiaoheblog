@@ -66,12 +66,20 @@ const SocialButton = () => {
                     )}
                   </div>
 
-                  <span
+                  <a
+                    target='_blank'
+                    rel='noreferrer'
+                    title='闲鱼'
+                    href='https://m.tb.cn/h.jqrWBaU?tk=f6tN6iqdGqs'
                     className='transform transition-transform duration-150 hover:scale-125'
-                    title='Facebook'
                   >
-                    <i className='fab fa-facebook dark:hover:text-indigo-400 hover:text-indigo-600' />
-                  </span>
+                    <img
+                      src='/images/xianyu.png'
+                      alt='闲鱼'
+                      className='inline-block hover:opacity-80'
+                      style={{ width: '1.2em', height: '1.2em', verticalAlign: '-0.2em' }}
+                    />
+                  </a>
 
 
 
