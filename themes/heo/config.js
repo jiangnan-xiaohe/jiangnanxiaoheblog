@@ -94,7 +94,7 @@ const CONFIG = {
   // 个人资料底部按钮
   HEO_INFO_CARD_URL1: '/about',
   HEO_INFO_CARD_ICON1: 'fas fa-user',
-  HEO_INFO_CARD_URL2: 'https://m.tb.cn/h.jqrWBaU?tk=f6tN6iqdGqs',
+  HEO_INFO_CARD_URL2: '/consulting',
   HEO_INFO_CARD_ICON2: 'fas fa-comments text-white',
   HEO_INFO_CARD_ICON_ORCID: 'fab fa-orcid',
   HEO_INFO_CARD_ICON_CSDN: 'fab fa-csdn',
