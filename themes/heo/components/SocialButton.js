@@ -34,9 +34,20 @@ const SocialButton = () => {
         <a
           title='咨询服务'
           href='/consulting'
-          className='transform transition-transform duration-150 hover:scale-125'
+          className='relative inline-flex transform transition-transform duration-150 hover:scale-125'
         >
-          <i className='fas fa-comments dark:hover:text-indigo-400 hover:text-indigo-600' />
+          <span className='absolute inset-0 rounded-full bg-orange-400 opacity-60 motion-safe:animate-ping' />
+          <span className='absolute -inset-1 rounded-full bg-gradient-to-r from-amber-400 via-rose-500 to-violet-500 opacity-40 blur-md motion-safe:animate-pulse' />
+          <i
+            className='fas fa-comments relative'
+            style={{
+              background:
+                'linear-gradient(135deg,#f59e0b,#ef4444,#8b5cf6)',
+              WebkitBackgroundClip: 'text',
+              backgroundClip: 'text',
+              color: 'transparent'
+            }}
+          />
         </a>
 
                   <a

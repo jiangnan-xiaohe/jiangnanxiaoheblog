@@ -114,9 +114,10 @@ export function InfoCard(props) {
             </div>
           )}
           {url2 && (
-            <div className='bg-[var(--heo-color-primary-hover)] p-2 rounded-full w-10 items-center flex justify-center transition-colors duration-200 dark:bg-[var(--heo-color-accent)] dark:hover:bg-black hover:bg-white'>
+            <div className='relative bg-[var(--heo-color-primary-hover)] p-2 rounded-full w-10 items-center flex justify-center transition-colors duration-200 dark:bg-[var(--heo-color-accent)] dark:hover:bg-black hover:bg-white'>
+              <span className='absolute inset-0 rounded-full bg-orange-400 opacity-60 motion-safe:animate-ping' />
               <SmartLink href={url2}>
-                <i className={icon2} />
+                <i className={`${icon2} relative`} />
               </SmartLink>
             </div>
           )}
