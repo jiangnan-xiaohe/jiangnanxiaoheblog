@@ -1,5 +1,5 @@
 import { siteConfig } from '@/lib/config'
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { handleEmailClick } from '@/lib/plugins/mailEncrypt'
 
 /**
@@ -23,6 +23,8 @@ const SocialButton = () => {
   const CONTACT_YOUTUBE = siteConfig('CONTACT_YOUTUBE')
 
   const emailIcon = useRef(null)
+  const [showXiaohongshuQR, setShowXiaohongshuQR] = useState(false)
+  const [showDouyinQR, setShowDouyinQR] = useState(false)
   const iconClass =
     'transform hover:scale-125 duration-150 dark:hover:text-[var(--heo-color-accent)] hover:text-[var(--heo-color-primary)]'
 
@@ -55,32 +57,94 @@ const SocialButton = () => {
 
 
 
-                  <span
-                    className='transform transition-transform duration-150 hover:scale-125'
-                    title='小红书'
+                  <div
+                    className='relative inline-flex'
+                    onPointerEnter={(e) => {
+                      if (e.pointerType === 'mouse') setShowXiaohongshuQR(true)
+                    }}
+                    onPointerLeave={(e) => {
+                      if (e.pointerType === 'mouse') setShowXiaohongshuQR(false)
+                    }}
                   >
-                    <img
-                      src='/images/xiaohongshutubiao.svg'
-                      alt='xiaohongshu'
-                      className='inline-block hover:opacity-80 dark:invert'
-                      style={{ width: '1.2em', height: '1.2em', verticalAlign: '-0.2em' }}
-                    />
-                  </span>
+                    <span
+                      className='cursor-pointer transform transition-transform duration-150 hover:scale-125'
+                      title='小红书'
+                      onClick={(e) => {
+                        e.preventDefault()
+                        e.stopPropagation()
+                        setShowDouyinQR(false)
+                        setShowXiaohongshuQR(v => !v)
+                      }}
+                    >
+                      <img
+                        src='/images/xiaohongshutubiao.svg'
+                        alt='xiaohongshu'
+                        className='inline-block hover:opacity-80 dark:invert'
+                        style={{ width: '1.2em', height: '1.2em', verticalAlign: '-0.2em' }}
+                      />
+                    </span>
+                    {showXiaohongshuQR && (
+                      <div className='absolute bottom-12 left-1/2 -translate-x-1/2 z-40'>
+                        <div className='w-60 rounded-xl bg-white dark:bg-neutral-800 shadow-2xl ring-1 ring-black/5 flex flex-col items-center px-3 py-2'>
+                          <img
+                            src='/images/xiaohongshu-qr.jpg'
+                            alt='小红书二维码'
+                            className='block w-full h-auto object-contain'
+                            draggable={false}
+                          />
+                          <div className='mt-1 text-[11px] leading-none text-gray-600 dark:text-gray-300 whitespace-nowrap'>
+                            扫码关注我的小红书
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                  </div>
 
 
 
 
-                  <span
-                    className='transform transition-transform duration-150 hover:scale-125'
-                    title='抖音'
+                  <div
+                    className='relative inline-flex'
+                    onPointerEnter={(e) => {
+                      if (e.pointerType === 'mouse') setShowDouyinQR(true)
+                    }}
+                    onPointerLeave={(e) => {
+                      if (e.pointerType === 'mouse') setShowDouyinQR(false)
+                    }}
                   >
-                    <img
-                      src='https://cdn.jsdmirror.com/npm/simple-icons@latest/icons/tiktok.svg'
-                      alt='douyin'
-                      className='inline-block hover:opacity-80 dark:invert'
-                      style={{ width: '1em', height: '1em', verticalAlign: '-0.125em' }}
-                    />
-                  </span>
+                    <span
+                      className='cursor-pointer transform transition-transform duration-150 hover:scale-125'
+                      title='抖音'
+                      onClick={(e) => {
+                        e.preventDefault()
+                        e.stopPropagation()
+                        setShowXiaohongshuQR(false)
+                        setShowDouyinQR(v => !v)
+                      }}
+                    >
+                      <img
+                        src='https://cdn.jsdmirror.com/npm/simple-icons@latest/icons/tiktok.svg'
+                        alt='douyin'
+                        className='inline-block hover:opacity-80 dark:invert'
+                        style={{ width: '1em', height: '1em', verticalAlign: '-0.125em' }}
+                      />
+                    </span>
+                    {showDouyinQR && (
+                      <div className='absolute bottom-12 left-1/2 -translate-x-1/2 z-40'>
+                        <div className='w-60 rounded-xl bg-white dark:bg-neutral-800 shadow-2xl ring-1 ring-black/5 flex flex-col items-center px-3 py-2'>
+                          <img
+                            src='/images/douyin-qr.jpg'
+                            alt='抖音二维码'
+                            className='block w-full h-auto object-contain'
+                            draggable={false}
+                          />
+                          <div className='mt-1 text-[11px] leading-none text-gray-600 dark:text-gray-300 whitespace-nowrap'>
+                            扫码关注我的抖音
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                  </div>
 
         {CONTACT_GITHUB && (
           <a
