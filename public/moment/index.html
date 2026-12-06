@@ -127,7 +127,7 @@
         <div class="p-name">江南小和</div>
         <p class="p-text">发现 Muse 确实很好用，它真很好地解决了执行力差的痛点</p>
         <div class="p-photos">
-          <video src="/videos/moment-video1.mp4" poster="/videos/moment-video1-poster.jpg" controls playsinline preload="metadata"></video>
+          <video src="/videos/moment-video1.mp4" poster="/videos/moment-video1-poster.jpg" controls muted loop playsinline preload="metadata"></video>
         </div>
         <div class="p-meta">
           <span class="p-time">刚刚</span>
@@ -211,6 +211,26 @@
       post.querySelector('.p-comment-box').classList.remove('open');
     });
   });
+
+  // 视频：滑到视野里自动静音播放，滑走暂停；点视频或控制条可开声音
+  var videos = document.querySelectorAll('.p-photos video');
+  videos.forEach(function (v) {
+    v.muted = true;
+    v.addEventListener('click', function () { v.muted = !v.muted; });
+  });
+  if ('IntersectionObserver' in window && videos.length) {
+    var vo = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        var v = e.target;
+        if (e.intersectionRatio >= 0.5) {
+          v.play().catch(function () {});
+        } else {
+          v.pause();
+        }
+      });
+    }, { threshold: [0, 0.5] });
+    videos.forEach(function (v) { vo.observe(v); });
+  }
 
   // 点图片放大查看
   var lb = document.getElementById('lightbox');
