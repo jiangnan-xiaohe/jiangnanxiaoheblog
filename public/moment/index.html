@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>我的朋友圈 · 江南小和</title>
 <meta name="description" content="江南小和的朋友圈：平时发的一些视频、图片和文字记录。">
+<link rel="preload" as="image" href="/images/moment-cover.jpg" fetchpriority="high">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { -webkit-text-size-adjust: 100%; }
@@ -114,13 +115,13 @@
 
   <!-- 封面 -->
   <header class="cover">
-    <img src="/images/moment-cover.jpg" alt="封面">
+    <img src="/images/moment-cover.jpg" alt="封面" width="1170" height="1552" fetchpriority="high" decoding="async">
     <a class="back" href="/" aria-label="返回首页">&#8249;</a>
     <span class="camera" aria-hidden="true">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
     </span>
     <span class="who">江南小和</span>
-    <span class="avatar"><img src="/images/moment-avatar.jpg" alt="江南小和"></span>
+    <span class="avatar"><img src="/images/moment-avatar.jpg" alt="江南小和" width="84" height="84" decoding="async"></span>
   </header>
   <div class="cover-space"></div>
 
@@ -128,7 +129,7 @@
   <main class="feed" id="feed">
 
     <article class="post" data-post="1">
-      <span class="p-avatar"><img src="/images/moment-avatar.jpg" alt="江南小和"></span>
+      <span class="p-avatar"><img src="/images/moment-avatar.jpg" alt="江南小和" width="84" height="84" decoding="async"></span>
       <div class="p-body">
         <div class="p-name">江南小和</div>
         <p class="p-text">发现 Muse 确实很好用，它真很好地解决了执行力差的痛点</p>
