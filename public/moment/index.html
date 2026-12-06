@@ -1,773 +1,227 @@
 <!doctype html>
 <html lang="zh-CN">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="color-scheme" content="light dark" />
-    <link rel="icon" href="data:," />
-    <title>碎碎念 · 页面设计小样</title>
-    <style>
-      :root {
-        --backdrop: #e8e8e6;
-        --page: #ffffff;
-        --text: #191919;
-        --sub: #8a8a8a;
-        --faint: #b2b2b2;
-        --name: #576b95;
-        --divider: #e7e7e7;
-        --social-bg: #f7f7f7;
-        --accent: #07c160;
-        --heart: #fa5151;
-        --pop-bg: #4c4c4c;
-        --chip-bg: #f2f2f2;
-        --input-bg: #f7f7f7;
-        --shadow: 0 0 24px rgba(0, 0, 0, 0.06);
-      }
-      @media (prefers-color-scheme: dark) {
-        :root {
-          --backdrop: #0c0c0c;
-          --page: #191919;
-          --text: #e9e9e9;
-          --sub: #8e8e8e;
-          --faint: #5f5f5f;
-          --name: #8296b8;
-          --divider: #2b2b2b;
-          --social-bg: #232323;
-          --pop-bg: #e8e8e8;
-          --chip-bg: #262626;
-          --input-bg: #242424;
-          --shadow: 0 0 24px rgba(0, 0, 0, 0.5);
-        }
-      }
-      * { box-sizing: border-box; }
-      html { -webkit-text-size-adjust: 100%; }
-      body {
-        margin: 0;
-        background: var(--backdrop);
-        color: var(--text);
-        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
-        font-size: 16px;
-        line-height: 1.65;
-      }
-      button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; }
-      button, [role="button"] { min-height: 2.25rem; }
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>我的朋友圈 · 江南小和</title>
+<meta name="description" content="江南小和的朋友圈：平时发的一些视频、图片和文字记录。">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: #fff; color: #111; line-height: 1.6;
+  }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; background: none; border: 0; cursor: pointer; color: inherit; }
+  .page { max-width: 640px; margin: 0 auto; background: #fff; min-height: 100vh; }
 
-      .column {
-        max-width: 640px;
-        margin: 0 auto;
-        background: var(--page);
-        min-height: 100vh;
-        box-shadow: var(--shadow);
-      }
+  /* ---- 封面 ---- */
+  .cover { position: relative; }
+  .cover img { display: block; width: 100%; aspect-ratio: 1170 / 840; object-fit: cover; }
+  .cover .back {
+    position: absolute; top: 14px; left: 14px; width: 34px; height: 34px;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-size: 26px; line-height: 1;
+    text-shadow: 0 1px 6px rgba(0,0,0,.45);
+  }
+  .cover .camera {
+    position: absolute; top: 16px; right: 16px; width: 34px; height: 34px;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,.45);
+  }
+  .cover .camera svg { width: 28px; height: 28px; }
+  .cover .who {
+    position: absolute; right: 118px; bottom: 12px;
+    color: #fff; font-size: 21px; font-weight: 700; letter-spacing: 1px;
+    text-shadow: 0 1px 8px rgba(0,0,0,.5);
+  }
+  .cover .avatar {
+    position: absolute; right: 18px; bottom: -32px;
+    width: 84px; height: 84px; border-radius: 10px; overflow: hidden;
+    border: 2px solid #fff; background: #eee;
+    box-shadow: 0 2px 10px rgba(0,0,0,.18);
+  }
+  .cover .avatar img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .cover-space { height: 44px; }
 
-      /* ---------- 头图 ---------- */
-      .cover { position: relative; height: 168px; overflow: hidden; }
-      .cover svg { display: block; width: 100%; height: 100%; }
-      .cover .me {
-        position: absolute; right: 18px; bottom: -6px;
-        display: flex; align-items: flex-end; gap: 10px;
-      }
-      .cover .me .nick {
-        color: #fff; font-weight: 600; font-size: 17px;
-        text-shadow: 0 1px 4px rgba(0,0,0,.35); padding-bottom: 16px;
-      }
-      .cover .me .avatar-lg {
-        width: 64px; height: 64px; border-radius: 8px; overflow: hidden;
-        box-shadow: 0 2px 8px rgba(0,0,0,.25); flex: none;
-      }
-      .cover .me .avatar-lg svg { width: 100%; height: 100%; }
+  /* ---- 动态列表 ---- */
+  .feed { padding: 0 16px 40px; }
+  .post { display: flex; gap: 12px; padding: 18px 0 14px; border-bottom: 1px solid #ededed; }
+  .post:last-child { border-bottom: 0; }
+  .post .p-avatar { flex: none; width: 44px; height: 44px; border-radius: 6px; overflow: hidden; background: #eee; }
+  .post .p-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .post .p-body { flex: 1; min-width: 0; }
+  .post .p-name { color: #576b95; font-size: 16px; font-weight: 600; line-height: 1.4; }
+  .post .p-text { font-size: 16px; line-height: 1.65; margin-top: 2px; word-break: break-word; }
+  .post .p-photos { margin-top: 10px; }
+  .post .p-photos img { display: block; width: 62%; max-width: 340px; border-radius: 4px; cursor: zoom-in; }
+  .post .p-meta { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; }
+  .post .p-time { color: #999; font-size: 13px; }
+  .post .p-actions { display: flex; gap: 6px; }
+  .post .p-actions button {
+    display: inline-flex; align-items: center; gap: 4px;
+    color: #576b95; font-size: 13px; padding: 4px 8px; border-radius: 6px;
+  }
+  .post .p-actions button:active { background: #f0f0f0; }
+  .post .p-actions button.liked { color: #fa5151; }
+  .post .p-actions svg { width: 17px; height: 17px; }
+  .post .p-social { margin-top: 10px; background: #f7f7f7; border-radius: 6px; font-size: 14px; }
+  .post .p-likes { padding: 8px 10px; color: #576b95; line-height: 1.5; }
+  .post .p-likes svg { width: 14px; height: 14px; vertical-align: -2px; margin-right: 4px; }
+  .post .p-likes .more { color: #999; }
+  .post .p-comments { border-top: 1px solid #ececec; padding: 4px 10px 8px; }
+  .post .p-comments .c { padding-top: 5px; line-height: 1.55; }
+  .post .p-comments .c b { color: #576b95; font-weight: 600; }
+  .post .p-comments .c .reply { color: #999; font-size: 13px; }
+  .post .p-comment-box { display: none; margin-top: 10px; }
+  .post .p-comment-box.open { display: flex; gap: 8px; }
+  .post .p-comment-box input {
+    flex: 1; min-width: 0; font: inherit; font-size: 14px;
+    border: 1px solid #ddd; border-radius: 8px; padding: 8px 10px; outline: none;
+  }
+  .post .p-comment-box input:focus { border-color: #576b95; }
+  .post .p-comment-box button {
+    flex: none; background: #07c160; color: #fff; font-size: 14px;
+    border-radius: 8px; padding: 8px 14px;
+  }
 
-      /* ---------- 页头 ---------- */
-      header.intro { padding: 34px 20px 6px; }
-      header.intro h1 { margin: 0; font-size: 27px; font-weight: 700; letter-spacing: .02em; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-      header.intro p { margin: 8px 0 0; color: var(--sub); font-size: 14.5px; }
-      .sample-tag {
-        font-size: 11.5px; font-weight: 600; color: #b25f00;
-        background: #fdf0dc; border: 1px solid #f3d9ae;
-        padding: 2px 8px; border-radius: 999px; white-space: nowrap;
-      }
-      @media (prefers-color-scheme: dark) {
-        .sample-tag { color: #f0b269; background: #3a2c17; border-color: #5c4725; }
-      }
+  /* ---- 图片放大 ---- */
+  .lightbox {
+    position: fixed; inset: 0; z-index: 50; display: none;
+    background: rgba(0,0,0,.92); align-items: center; justify-content: center;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 94vw; max-height: 88vh; object-fit: contain; border-radius: 4px; }
+  .lightbox .close {
+    position: absolute; top: 18px; right: 18px; color: #fff;
+    font-size: 30px; line-height: 1; padding: 6px 12px;
+  }
 
-      /* ---------- 动态 ---------- */
-      .post {
-        display: flex; gap: 12px;
-        padding: 20px 20px 16px;
-        border-bottom: 1px solid var(--divider);
-      }
-      .post .avatar {
-        width: 42px; height: 42px; border-radius: 6px; overflow: hidden; flex: none;
-      }
-      .post .avatar svg { width: 100%; height: 100%; display: block; }
-      .post .main { flex: 1; min-width: 0; }
-      .name-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-      .name-row .name { color: var(--name); font-weight: 600; font-size: 16px; }
-      .badge {
-        font-size: 10.5px; line-height: 1; color: var(--sub);
-        border: 1px solid var(--divider); border-radius: 4px; padding: 3px 5px;
-        background: var(--chip-bg);
-      }
-      .post .text { margin: 3px 0 0; font-size: 15.5px; overflow-wrap: break-word; }
-      .post .text .hl { color: var(--name); }
+  .foot { text-align: center; color: #bbb; font-size: 12px; padding: 0 16px 32px; }
+  .foot a { color: #576b95; }
+</style>
+</head>
+<body>
+<div class="page">
 
-      /* ---------- 九宫格 ---------- */
-      .grid { display: grid; gap: 4px; margin-top: 10px; }
-      .grid .tile {
-        position: relative; display: block; width: 100%; aspect-ratio: 1 / 1;
-        border-radius: 4px; overflow: hidden; min-height: 0; padding: 0;
-      }
-      .grid .tile svg { width: 100%; height: 100%; display: block; }
-      .grid.g1 { grid-template-columns: 1fr; max-width: 72%; }
-      .grid.g1 .tile { aspect-ratio: 4 / 3; }
-      .grid.g4 { grid-template-columns: repeat(2, 1fr); max-width: 75%; }
-      .grid.g9 { grid-template-columns: repeat(3, 1fr); }
+  <!-- 封面 -->
+  <header class="cover">
+    <img src="/images/moment-cover.jpg" alt="封面">
+    <a class="back" href="/" aria-label="返回首页">&#8249;</a>
+    <span class="camera" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+    </span>
+    <span class="who">江南小和</span>
+    <span class="avatar"><img src="/images/moment-avatar.jpg" alt="江南小和"></span>
+  </header>
+  <div class="cover-space"></div>
 
-      /* ---------- 视频 ---------- */
-      .video {
-        position: relative; margin-top: 10px; max-width: 88%;
-        border-radius: 6px; overflow: hidden; aspect-ratio: 16 / 9; background: #000;
-      }
-      .video svg.cover-art { width: 100%; height: 100%; display: block; }
-      .video .play-btn {
-        position: absolute; inset: 0; margin: auto;
-        width: 58px; height: 58px; border-radius: 50%;
-        background: rgba(0,0,0,.45); display: grid; place-items: center;
-        transition: transform .15s ease, opacity .2s ease;
-      }
-      .video .play-btn:active { transform: scale(.94); }
-      .video .play-btn svg { width: 26px; height: 26px; margin-left: 3px; }
-      .video .dur {
-        position: absolute; right: 10px; bottom: 8px; color: #fff;
-        font-size: 12px; text-shadow: 0 1px 3px rgba(0,0,0,.6); font-variant-numeric: tabular-nums;
-      }
-      .video .vlabel {
-        position: absolute; left: 10px; top: 8px; color: #fff; font-size: 11px;
-        background: rgba(0,0,0,.45); padding: 2px 7px; border-radius: 4px;
-      }
-      .video .progress {
-        position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
-        background: rgba(255,255,255,.3); opacity: 0; transition: opacity .2s;
-      }
-      .video .progress i { display: block; height: 100%; width: 0%; background: var(--accent); }
-      .video.playing .progress { opacity: 1; }
-      .video.playing .play-btn { opacity: 0; pointer-events: none; }
-      .video.playing .cover-art { animation: kenburns 12s ease-in-out infinite alternate; }
-      @keyframes kenburns { from { transform: scale(1); } to { transform: scale(1.08) translateX(-6px); } }
+  <!-- 动态 -->
+  <main class="feed" id="feed">
 
-      /* ---------- 时间与操作 ---------- */
-      .meta {
-        margin-top: 12px; display: flex; align-items: center; gap: 8px; position: relative;
-      }
-      .meta time { color: var(--faint); font-size: 13px; }
-      .meta .loc { color: var(--name); font-size: 13px; }
-      .meta .spacer { flex: 1; }
-      .act-wrap { position: relative; }
-      .pop {
-        background: var(--chip-bg); border-radius: 6px; display: flex; overflow: hidden;
-      }
-      .pop button {
-        display: flex; align-items: center; gap: 6px; color: var(--text);
-        padding: 0 14px; min-height: 36px; font-size: 14px; white-space: nowrap;
-      }
-      .pop button:active { background: var(--divider); }
-      .pop button + button { border-left: 1px solid var(--divider); }
-      .pop button svg { width: 17px; height: 17px; flex: none; }
-      .pop button.liked svg path { fill: var(--heart); stroke: var(--heart); }
-
-      /* ---------- 点赞评论区 ---------- */
-      .social { margin-top: 10px; background: var(--social-bg); border-radius: 4px; padding: 7px 10px 8px; font-size: 14px; }
-      .social:empty { display: none; }
-      .likes { display: flex; gap: 6px; align-items: baseline; }
-      .likes .heart-ic { flex: none; position: relative; top: 2px; }
-      .likes .heart-ic svg { width: 14px; height: 14px; display: block; }
-      .likes .who { color: var(--name); font-weight: 500; }
-      .likes + .comments { border-top: 1px solid var(--divider); margin-top: 6px; padding-top: 6px; }
-      .comment { margin: 2px 0; overflow-wrap: break-word; }
-      .comment .who { color: var(--name); font-weight: 500; }
-      .comment .reply-to { color: var(--name); }
-      .comments-note { color: var(--faint); font-size: 11.5px; margin-top: 5px; }
-
-      /* ---------- 评论输入 ---------- */
-      .comment-form { display: none; margin-top: 10px; gap: 8px; }
-      .comment-form.open { display: flex; }
-      .comment-form input {
-        flex: 1; min-width: 0; border: 1px solid var(--divider); border-radius: 6px;
-        background: var(--input-bg); color: var(--text);
-        padding: 8px 10px; font-size: 14.5px; min-height: 40px; outline: none;
-      }
-      .comment-form input:focus { border-color: var(--accent); }
-      .comment-form .send {
-        background: var(--accent); color: #fff; border-radius: 6px;
-        padding: 0 16px; font-size: 14.5px; min-height: 40px; flex: none;
-      }
-      .form-hint { display: none; color: var(--faint); font-size: 12px; margin-top: 6px; }
-      .form-hint.open { display: block; }
-
-      /* ---------- 爱心浮动效果 ---------- */
-      .burst { position: absolute; right: 6px; bottom: 30px; width: 0; height: 0; pointer-events: none; z-index: 6; }
-      .burst i {
-        position: absolute; left: 0; bottom: 0; font-style: normal;
-        animation: float-up 1s ease-out forwards;
-      }
-      .burst i svg { width: 18px; height: 18px; display: block; }
-      @keyframes float-up {
-        0% { transform: translate(0, 0) scale(.5); opacity: 0; }
-        15% { opacity: 1; }
-        100% { transform: translate(var(--dx, 0px), -64px) scale(1.15) rotate(var(--rot, 0deg)); opacity: 0; }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .burst i { animation: none; opacity: 0; }
-        .video.playing .cover-art { animation: none; }
-      }
-
-      /* ---------- 版式说明 ---------- */
-      .notes { padding: 22px 20px 8px; }
-      .notes h2 { font-size: 16px; margin: 0 0 10px; }
-      .notes ul { margin: 0; padding-left: 18px; color: var(--sub); font-size: 13.5px; }
-      .notes li { margin: 5px 0; }
-      footer.end {
-        text-align: center; color: var(--faint); font-size: 12.5px;
-        padding: 26px 20px 40px;
-      }
-      footer.end .line { width: 36px; height: 1px; background: var(--divider); margin: 0 auto 12px; }
-
-      /* ---------- 图片查看 ---------- */
-      .lightbox {
-        position: fixed; inset: 0; background: rgba(0,0,0,.92); z-index: 50;
-        display: none; align-items: center; justify-content: center; flex-direction: column; gap: 14px;
-        padding: 20px;
-      }
-      .lightbox.open { display: flex; }
-      .lightbox .stage { width: min(92vw, 560px); border-radius: 6px; overflow: hidden; }
-      .lightbox .stage svg { width: 100%; height: auto; display: block; }
-      .lightbox .cap { color: #ccc; font-size: 13px; }
-      .lightbox .close {
-        position: absolute; top: max(14px, env(safe-area-inset-top)); right: 14px;
-        width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,.14);
-        color: #fff; font-size: 20px; display: grid; place-items: center;
-      }
-    </style>
-  </head>
-  <body>
-    <!-- ============ 可复用的原创插画（内嵌 SVG，非真实照片） ============ -->
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-      <defs>
-        <symbol id="avatar-art" viewBox="0 0 100 100">
-          <rect width="100" height="100" fill="#7fb2d9"/>
-          <circle cx="50" cy="26" r="17" fill="#ffe3c2"/>
-          <circle cx="72" cy="20" r="10" fill="#ffd66e"/>
-          <path d="M8 100c4-22 20-32 42-32s38 10 42 32z" fill="#2f5d8a"/>
-          <path d="M33 30c2-10 9-15 17-15s15 5 17 15c-6-5-11-7-17-7s-11 2-17 7z" fill="#3a3a3a"/>
-          <path d="M0 78q14-8 28 0t28 0 28 0 16-4v26H0z" fill="#5b93c4"/>
-        </symbol>
-
-        <symbol id="cover-art" viewBox="0 0 640 200" preserveAspectRatio="xMidYMid slice">
-          <rect width="640" height="200" fill="#8fc3e8"/>
-          <rect y="120" width="640" height="80" fill="#4a90c4"/>
-          <circle cx="540" cy="46" r="24" fill="#ffd66e"/>
-          <path d="M0 122q40-14 80 0t80 0 80 0 80 0 80 0 80 0 80 0 80 0v10H0z" fill="#cfe8f7"/>
-          <path d="M60 70l14-26 14 26zM96 76l10-18 10 18z" fill="#ffffff" opacity=".85"/>
-          <path d="M0 200v-26c60-16 120 6 190-4s130-14 200 0 140 10 250-6v36z" fill="#2f6ea3"/>
-          <rect x="30" y="96" width="10" height="28" fill="#e8f3fa"/><rect x="48" y="88" width="10" height="36" fill="#dceef9"/>
-          <rect x="66" y="100" width="10" height="24" fill="#e8f3fa"/>
-        </symbol>
-
-        <symbol id="sc-desk" viewBox="0 0 400 300">
-          <rect width="400" height="300" fill="#f3e7d3"/>
-          <rect x="0" y="196" width="400" height="104" fill="#d9b98c"/>
-          <rect x="118" y="86" width="164" height="106" rx="8" fill="#3c4a57"/>
-          <rect x="128" y="96" width="144" height="86" rx="4" fill="#a8d3ea"/>
-          <path d="M138 160l34-30 24 20 30-34 36 30v36H138z" fill="#5b93c4"/>
-          <circle cx="238" cy="118" r="9" fill="#ffd66e"/>
-          <rect x="188" y="192" width="24" height="14" fill="#3c4a57"/>
-          <rect x="306" y="150" width="34" height="46" rx="5" fill="#e2725b"/>
-          <path d="M312 150c0-10 22-10 22 0" stroke="#e2725b" stroke-width="5" fill="none"/>
-          <rect x="52" y="140" width="40" height="56" rx="3" fill="#7fb069"/>
-          <rect x="58" y="146" width="28" height="6" fill="#eaf4e4"/>
-          <rect x="58" y="158" width="28" height="6" fill="#eaf4e4"/>
-        </symbol>
-
-        <symbol id="sc-sea" viewBox="0 0 200 200">
-          <rect width="200" height="200" fill="#a8d3ea"/>
-          <circle cx="158" cy="38" r="18" fill="#ffd66e"/>
-          <rect y="118" width="200" height="82" fill="#4a90c4"/>
-          <path d="M0 120q25-10 50 0t50 0 50 0 50 0v8H0z" fill="#eaf6fd"/>
-          <path d="M10 152q20-8 40 0t40 0M96 172q20-8 40 0t40 0" stroke="#cfe8f7" stroke-width="5" fill="none" stroke-linecap="round"/>
-        </symbol>
-        <symbol id="sc-cloud" viewBox="0 0 200 200">
-          <rect width="200" height="200" fill="#cfe8f7"/>
-          <ellipse cx="70" cy="80" rx="46" ry="20" fill="#ffffff"/>
-          <ellipse cx="120" cy="66" rx="38" ry="17" fill="#ffffff"/>
-          <ellipse cx="140" cy="120" rx="30" ry="12" fill="#ffffff" opacity=".8"/>
-          <path d="M22 44l10-14 10 14zM160 34l8-11 8 11z" fill="#7fb2d9"/>
-          <rect y="168" width="200" height="32" fill="#8fc3e8"/>
-        </symbol>
-        <symbol id="sc-boat" viewBox="0 0 200 200">
-          <rect width="200" height="200" fill="#f6dfae"/>
-          <rect y="128" width="200" height="72" fill="#5b93c4"/>
-          <path d="M96 52v66M96 60l34 44H96z" fill="#ffffff"/>
-          <path d="M96 76l-24 30h24z" fill="#e2725b"/>
-          <path d="M58 122h92l-12 18H72z" fill="#8a5a3b"/>
-          <path d="M0 158q25-9 50 0t50 0 50 0 50 0" stroke="#cfe8f7" stroke-width="5" fill="none" stroke-linecap="round"/>
-        </symbol>
-        <symbol id="sc-cliff" viewBox="0 0 200 200">
-          <rect width="200" height="200" fill="#bcd9ef"/>
-          <path d="M0 200V96c34-8 62 4 84 26l22 20c16 14 34 20 58 18l36-2v42z" fill="#7a9e7e"/>
-          <path d="M0 200v-40c40-6 78 4 116 16s60 14 84 8v16z" fill="#4a90c4"/>
-          <circle cx="36" cy="34" r="14" fill="#ffd66e"/>
-          <path d="M120 60q10-12 22-4M138 50q8-8 18-4" stroke="#5b7a8c" stroke-width="4" fill="none" stroke-linecap="round"/>
-        </symbol>
-
-        <symbol id="sc-breakfast" viewBox="0 0 200 200">
-          <rect width="200" height="200" fill="#f7ead9"/>
-          <circle cx="100" cy="104" r="58" fill="#ffffff"/>
-          <circle cx="100" cy="104" r="46" fill="#f2f2f2"/>
-          <circle cx="100" cy="104" r="17" fill="#f6b73c"/>
-          <circle cx="100" cy="104" r="26" fill="#fff6e3"/>
-          <circle cx="100" cy="104" r="13" fill="#f6b73c"/>
-          <rect x="30" y="52" width="30" height="20" rx="4" fill="#c97b4a" transform="rotate(-18 45 62)"/>
-          <rect x="142" y="128" width="30" height="20" rx="4" fill="#c97b4a" transform="rotate(14 157 138)"/>
-        </symbol>
-        <symbol id="sc-road" viewBox="0 0 200 200">
-          <rect width="200" height="200" fill="#dcefe0"/>
-          <path d="M84 200c6-40 4-70 0-104S80 30 88 0h24c-6 34-6 66 0 100s6 66 0 100z" fill="#9aa3a8"/>
-          <path d="M99 178v-18M99 138v-18M99 98V80M99 56V40" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="34" cy="52" r="20" fill="#7fb069"/><rect x="31" y="66" width="6" height="22" fill="#8a5a3b"/>
-          <circle cx="168" cy="86" r="16" fill="#7fb069"/><rect x="165" y="98" width="6" height="18" fill="#8a5a3b"/>
-        </symbol>
-        <symbol id="sc-sunset" viewBox="0 0 200 200">
-          <rect width="200" height="200" fill="#f9c784"/>
-          <rect y="90" width="200" height="110" fill="#e2725b"/>
-          <circle cx="100" cy="96" r="30" fill="#f4845f"/>
-          <path d="M0 132h200M0 156h200" stroke="#c85a41" stroke-width="6"/>
-          <path d="M20 60q8-8 18-3M150 44q8-8 18-3" stroke="#8a4a3b" stroke-width="4" fill="none" stroke-linecap="round"/>
-        </symbol>
-        <symbol id="sc-plant" viewBox="0 0 200 200">
-          <rect width="200" height="200" fill="#eef4e6"/>
-          <path d="M100 150v-52" stroke="#5c8a4d" stroke-width="6" stroke-linecap="round"/>
-          <path d="M100 108C84 104 74 90 76 74c16 2 26 14 24 34zM100 96c14-6 20-20 18-34-14 2-22 14-18 34zM100 122c-18-2-28-14-28-28 16 0 26 10 28 28z" fill="#7fb069"/>
-          <path d="M70 150h60l-6 34H76z" fill="#c97b4a"/>
-          <rect y="184" width="200" height="16" fill="#dcc7a8"/>
-        </symbol>
-        <symbol id="sc-book" viewBox="0 0 200 200">
-          <rect width="200" height="200" fill="#e8e2f2"/>
-          <path d="M100 56c-14-10-32-12-48-8v96c16-4 34-2 48 8 14-10 32-12 48-8V48c-16-4-34-2-48 8z" fill="#ffffff"/>
-          <path d="M100 56v96" stroke="#c9bfe0" stroke-width="4"/>
-          <path d="M62 74h28M62 90h28M62 106h28M110 74h28M110 90h28M110 106h28" stroke="#b9c6d8" stroke-width="5" stroke-linecap="round"/>
-          <path d="M138 132l14 20-4-22z" fill="#e2725b"/>
-        </symbol>
-        <symbol id="sc-coffee" viewBox="0 0 200 200">
-          <rect width="200" height="200" fill="#f3e7d3"/>
-          <rect x="56" y="78" width="76" height="56" rx="8" fill="#ffffff"/>
-          <path d="M132 90c14-2 22 8 20 18s-10 16-22 12" stroke="#ffffff" stroke-width="9" fill="none"/>
-          <ellipse cx="94" cy="86" rx="30" ry="6" fill="#8a5a3b"/>
-          <path d="M78 60c0-9 9-9 9-18M104 60c0-9 9-9 9-18" stroke="#c9a87c" stroke-width="5" fill="none" stroke-linecap="round"/>
-          <ellipse cx="96" cy="152" rx="56" ry="8" fill="#e2cfae"/>
-        </symbol>
-        <symbol id="sc-window" viewBox="0 0 200 200">
-          <rect width="200" height="200" fill="#a8c6de"/>
-          <rect x="34" y="24" width="132" height="152" rx="6" fill="#dceef9"/>
-          <path d="M100 24v152M34 100h132" stroke="#7fa6c4" stroke-width="7"/>
-          <path d="M58 52l-8 22M84 44l-8 22M130 130l-8 22M152 122l-8 22" stroke="#8fb8d4" stroke-width="5" stroke-linecap="round"/>
-          <rect x="24" y="170" width="152" height="12" rx="4" fill="#7fa6c4"/>
-        </symbol>
-        <symbol id="sc-lamp" viewBox="0 0 200 200">
-          <rect width="200" height="200" fill="#2e3a4a"/>
-          <circle cx="100" cy="86" r="34" fill="#ffd66e" opacity=".28"/>
-          <path d="M78 84l10-30h24l10 30z" fill="#f6b73c"/>
-          <rect x="97" y="84" width="6" height="52" fill="#d9d9d9"/>
-          <path d="M72 150h56" stroke="#d9d9d9" stroke-width="7" stroke-linecap="round"/>
-          <circle cx="52" cy="40" r="2.6" fill="#ffffff"/><circle cx="152" cy="30" r="2.2" fill="#ffffff"/><circle cx="168" cy="66" r="2.6" fill="#ffffff"/>
-        </symbol>
-        <symbol id="sc-bike" viewBox="0 0 200 200">
-          <rect width="200" height="200" fill="#fdeeda"/>
-          <rect y="160" width="200" height="40" fill="#e8c9a0"/>
-          <circle cx="62" cy="138" r="24" fill="none" stroke="#3c4a57" stroke-width="6"/>
-          <circle cx="140" cy="138" r="24" fill="none" stroke="#3c4a57" stroke-width="6"/>
-          <path d="M62 138l30-38h24l24 38-40-2-14-24-24 26zM92 100l10-14h16" stroke="#e2725b" stroke-width="6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-          <circle cx="52" cy="34" r="13" fill="#ffd66e"/>
-        </symbol>
-        <symbol id="sc-note" viewBox="0 0 200 200">
-          <rect width="200" height="200" fill="#fdf6e0"/>
-          <rect x="46" y="30" width="108" height="140" rx="6" fill="#ffffff"/>
-          <path d="M64 62h72M64 84h72M64 106h52" stroke="#b9c6d8" stroke-width="6" stroke-linecap="round"/>
-          <path d="M64 138l14 12 30-28" stroke="#07c160" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="58" cy="46" r="4" fill="#e2725b"/><circle cx="142" cy="46" r="4" fill="#e2725b"/>
-        </symbol>
-
-        <symbol id="video-art" viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice">
-          <rect width="400" height="225" fill="#efe6da"/>
-          <rect x="0" y="150" width="400" height="75" fill="#d9b98c"/>
-          <rect x="36" y="34" width="150" height="104" rx="5" fill="#ffffff"/>
-          <path d="M52 62h118M52 84h118M52 106h76" stroke="#b9c6d8" stroke-width="7" stroke-linecap="round"/>
-          <rect x="236" y="52" width="52" height="86" rx="4" fill="#7fb069"/>
-          <rect x="296" y="66" width="52" height="72" rx="4" fill="#e2725b"/>
-          <circle cx="330" cy="46" r="17" fill="#ffd66e"/>
-          <path d="M206 150c6-22 22-32 44-30l-6 30z" fill="#3c4a57"/>
-          <rect x="150" y="132" width="66" height="10" rx="5" fill="#8a5a3b" transform="rotate(-8 183 137)"/>
-        </symbol>
-
-        <symbol id="ic-heart" viewBox="0 0 24 24">
-          <path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5.1 5 7.8 5c1.7 0 3.3.9 4.2 2.3C12.9 5.9 14.5 5 16.2 5 18.9 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8z" fill="none" stroke="#fa5151" stroke-width="1.8" stroke-linejoin="round"/>
-        </symbol>
-        <symbol id="ic-heart-fill" viewBox="0 0 24 24">
-          <path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5.1 5 7.8 5c1.7 0 3.3.9 4.2 2.3C12.9 5.9 14.5 5 16.2 5 18.9 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8z" fill="#fa5151"/>
-        </symbol>
-        <symbol id="ic-comment" viewBox="0 0 24 24">
-          <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H12l-4.6 3.8c-.4.3-1 .1-1-.5V16H6.5A2.5 2.5 0 0 1 4 13.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
-        </symbol>
-      </defs>
-    </svg>
-
-    <div class="column">
-      <!-- 头图：朋友圈式封面 + 头像（原创插画） -->
-      <div class="cover" aria-hidden="true">
-        <svg><use href="#cover-art"/></svg>
-        <div class="me">
-          <span class="nick">江南小和</span>
-          <span class="avatar-lg"><svg><use href="#avatar-art"/></svg></span>
+    <article class="post" data-post="1">
+      <span class="p-avatar"><img src="/images/moment-avatar.jpg" alt="江南小和"></span>
+      <div class="p-body">
+        <div class="p-name">江南小和</div>
+        <p class="p-text">发现 Muse 确实很好用，它真很好地解决了执行力差的痛点</p>
+        <div class="p-photos">
+          <img src="/images/moment-post1.jpg" alt="照片" data-full="/images/moment-post1.jpg">
+        </div>
+        <div class="p-meta">
+          <span class="p-time">昨天</span>
+          <span class="p-actions">
+            <button type="button" class="like-btn" aria-label="点赞">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              <span>赞</span>
+            </button>
+            <button type="button" class="comment-btn" aria-label="评论">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              <span>评论</span>
+            </button>
+          </span>
+        </div>
+        <div class="p-social">
+          <div class="p-likes">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-names">陈宝海，阿哲，老周</span><span class="more"> 等 9 人</span>
+          </div>
+          <div class="p-comments">
+            <div class="c"><b>陈宝海</b>：同感，执行力这块确实顶</div>
+            <div class="c"><b>阿哲</b>：求展开说说，怎么用的 <span class="reply">· 作者回复：回头单独写一条</span></div>
+          </div>
+        </div>
+        <div class="p-comment-box">
+          <input type="text" placeholder="评论" aria-label="写评论">
+          <button type="button" class="send-btn">发送</button>
         </div>
       </div>
+    </article>
 
-      <header class="intro">
-        <h1>碎碎念 <span class="sample-tag">设计小样 · 内容均为示例</span></h1>
-        <p>平时朋友圈式的随手记：短文字、照片和视频，都放在这里，想到什么记什么。</p>
-      </header>
+  </main>
 
-      <main id="feed">
+  <div class="foot">我的朋友圈 · <a href="/">江南小和</a></div>
+</div>
 
-        <!-- 示例 1：单图大图 -->
-        <article class="post" data-post>
-          <div class="avatar"><svg><use href="#avatar-art"/></svg></div>
-          <div class="main">
-            <div class="name-row"><span class="name">江南小和</span><span class="badge">示例动态</span></div>
-            <p class="text">今天把书桌重新收拾了一下，换了个更顺手的位置。写东西这件事，环境顺了，人就愿意多坐一会儿。</p>
-            <div class="grid g1">
-              <button class="tile" type="button" data-view="sc-desk" data-cap="示例图片 · 书桌（原创插画占位）" aria-label="查看大图：书桌插画"><svg><use href="#sc-desk"/></svg></button>
-            </div>
-            <div class="meta">
-              <time>2小时前</time><span class="loc">深圳</span><span class="spacer"></span>
-              <div class="act-wrap">
-                <div class="pop" role="group" aria-label="互动操作">
-                  <button type="button" class="like-btn" aria-pressed="false"><svg><use href="#ic-heart"/></svg><span>赞</span></button>
-                  <button type="button" class="cmt-btn"><svg><use href="#ic-comment"/></svg><span>评论</span></button>
-                </div>
-                <span class="burst" aria-hidden="true"></span>
-              </div>
-            </div>
-            <div class="social">
-              <div class="likes"><span class="heart-ic"><svg><use href="#ic-heart"/></svg></span><span class="who" data-likes>小林，阿哲，May</span></div>
-              <div class="comments">
-                <p class="comment"><span class="who">小林：</span>这个位置采光看着就舒服。</p>
-                <p class="comment"><span class="who">阿哲：</span>回复 <span class="reply-to">小林</span>：同感，桌面空一点脑子也空一点。</p>
-                <p class="comments-note">以上为示例评论</p>
-              </div>
-            </div>
-            <form class="comment-form">
-              <input type="text" placeholder="写评论…" aria-label="写评论" maxlength="120" />
-              <button class="send" type="submit">发表</button>
-            </form>
-            <p class="form-hint">本地预览：在这台设备上试发，不会保存、不会真的发布。</p>
-          </div>
-        </article>
+<div class="lightbox" id="lightbox">
+  <button class="close" type="button" aria-label="关闭">&times;</button>
+  <img id="lightbox-img" src="" alt="放大查看">
+</div>
 
-        <!-- 示例 2：四图 -->
-        <article class="post" data-post>
-          <div class="avatar"><svg><use href="#avatar-art"/></svg></div>
-          <div class="main">
-            <div class="name-row"><span class="name">江南小和</span><span class="badge">示例动态</span></div>
-            <p class="text">周末去海边走了一圈，风很大，云跑得比人快。随手拍了几张，回来挑了半天。</p>
-            <div class="grid g4">
-              <button class="tile" type="button" data-view="sc-sea" data-cap="示例图片 · 海面（原创插画占位）" aria-label="查看大图：海面插画"><svg><use href="#sc-sea"/></svg></button>
-              <button class="tile" type="button" data-view="sc-cloud" data-cap="示例图片 · 云（原创插画占位）" aria-label="查看大图：云朵插画"><svg><use href="#sc-cloud"/></svg></button>
-              <button class="tile" type="button" data-view="sc-boat" data-cap="示例图片 · 小船（原创插画占位）" aria-label="查看大图：小船插画"><svg><use href="#sc-boat"/></svg></button>
-              <button class="tile" type="button" data-view="sc-cliff" data-cap="示例图片 · 海岸（原创插画占位）" aria-label="查看大图：海岸插画"><svg><use href="#sc-cliff"/></svg></button>
-            </div>
-            <div class="meta">
-              <time>昨天 18:26</time><span class="spacer"></span>
-              <div class="act-wrap">
-                <div class="pop" role="group" aria-label="互动操作">
-                  <button type="button" class="like-btn" aria-pressed="false"><svg><use href="#ic-heart"/></svg><span>赞</span></button>
-                  <button type="button" class="cmt-btn"><svg><use href="#ic-comment"/></svg><span>评论</span></button>
-                </div>
-                <span class="burst" aria-hidden="true"></span>
-              </div>
-            </div>
-            <div class="social">
-              <div class="likes"><span class="heart-ic"><svg><use href="#ic-heart"/></svg></span><span class="who" data-likes>May，老周</span></div>
-              <div class="comments">
-                <p class="comment"><span class="who">May：</span>第二张的云绝了，像棉花糖。</p>
-                <p class="comments-note">以上为示例评论</p>
-              </div>
-            </div>
-            <form class="comment-form">
-              <input type="text" placeholder="写评论…" aria-label="写评论" maxlength="120" />
-              <button class="send" type="submit">发表</button>
-            </form>
-            <p class="form-hint">本地预览：在这台设备上试发，不会保存、不会真的发布。</p>
-          </div>
-        </article>
+<script>
+(function () {
+  // 点赞：本地切换，名单里加“我”
+  document.querySelectorAll('.like-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var post = btn.closest('.post');
+      var names = post.querySelector('.like-names');
+      var liked = btn.classList.toggle('liked');
+      btn.querySelector('span').textContent = liked ? '已赞' : '赞';
+      var text = names.textContent;
+      if (liked && text.indexOf('我') === -1) {
+        names.textContent = '我，' + text;
+      } else if (!liked) {
+        names.textContent = text.replace(/^我，/, '');
+      }
+    });
+  });
 
-        <!-- 示例 3：视频 -->
-        <article class="post" data-post>
-          <div class="avatar"><svg><use href="#avatar-art"/></svg></div>
-          <div class="main">
-            <div class="name-row"><span class="name">江南小和</span><span class="badge">示例动态</span></div>
-            <p class="text">录了一小段平时看书做笔记的样子，没什么剧情，就是日常。视频的封面和播放方式，先按这个版式走。</p>
-            <div class="video" data-video>
-              <svg class="cover-art"><use href="#video-art"/></svg>
-              <span class="vlabel">示例视频</span>
-              <button class="play-btn" type="button" aria-label="播放示例视频">
-                <svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="#fff"/></svg>
-              </button>
-              <span class="dur" data-dur>0:42</span>
-              <div class="progress"><i></i></div>
-            </div>
-            <div class="meta">
-              <time>12月4日 21:47</time><span class="spacer"></span>
-              <div class="act-wrap">
-                <div class="pop" role="group" aria-label="互动操作">
-                  <button type="button" class="like-btn" aria-pressed="false"><svg><use href="#ic-heart"/></svg><span>赞</span></button>
-                  <button type="button" class="cmt-btn"><svg><use href="#ic-comment"/></svg><span>评论</span></button>
-                </div>
-                <span class="burst" aria-hidden="true"></span>
-              </div>
-            </div>
-            <div class="social">
-              <div class="likes"><span class="heart-ic"><svg><use href="#ic-heart"/></svg></span><span class="who" data-likes>小林，老周，May，阿哲</span></div>
-              <div class="comments">
-                <p class="comment"><span class="who">老周：</span>这个记笔记的习惯不错，坚持多久了？</p>
-                <p class="comment"><span class="who">江南小和：</span>回复 <span class="reply-to">老周</span>：断断续续好几年了，贵在随手。</p>
-                <p class="comments-note">以上为示例评论</p>
-              </div>
-            </div>
-            <form class="comment-form">
-              <input type="text" placeholder="写评论…" aria-label="写评论" maxlength="120" />
-              <button class="send" type="submit">发表</button>
-            </form>
-            <p class="form-hint">本地预览：在这台设备上试发，不会保存、不会真的发布。</p>
-          </div>
-        </article>
+  // 评论：展开输入框，发送后追加到评论区（仅本机可见）
+  document.querySelectorAll('.comment-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var box = btn.closest('.post').querySelector('.p-comment-box');
+      box.classList.toggle('open');
+      if (box.classList.contains('open')) box.querySelector('input').focus();
+    });
+  });
+  document.querySelectorAll('.send-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var post = btn.closest('.post');
+      var input = post.querySelector('.p-comment-box input');
+      var val = input.value.trim();
+      if (!val) return;
+      var div = document.createElement('div');
+      div.className = 'c';
+      var b = document.createElement('b');
+      b.textContent = '我';
+      div.appendChild(b);
+      div.appendChild(document.createTextNode('：' + val));
+      post.querySelector('.p-comments').appendChild(div);
+      input.value = '';
+      post.querySelector('.p-comment-box').classList.remove('open');
+    });
+  });
 
-        <!-- 示例 4：九宫格 -->
-        <article class="post" data-post>
-          <div class="avatar"><svg><use href="#avatar-art"/></svg></div>
-          <div class="main">
-            <div class="name-row"><span class="name">江南小和</span><span class="badge">示例动态</span></div>
-            <p class="text">最近的一些小记录：早餐、出门路上的树、天台的晚霞……攒够九张，一起发出来。</p>
-            <div class="grid g9">
-              <button class="tile" type="button" data-view="sc-breakfast" data-cap="示例图片 · 早餐（原创插画占位）" aria-label="查看大图：早餐插画"><svg><use href="#sc-breakfast"/></svg></button>
-              <button class="tile" type="button" data-view="sc-road" data-cap="示例图片 · 路边的树（原创插画占位）" aria-label="查看大图：道路插画"><svg><use href="#sc-road"/></svg></button>
-              <button class="tile" type="button" data-view="sc-sunset" data-cap="示例图片 · 晚霞（原创插画占位）" aria-label="查看大图：晚霞插画"><svg><use href="#sc-sunset"/></svg></button>
-              <button class="tile" type="button" data-view="sc-plant" data-cap="示例图片 · 绿植（原创插画占位）" aria-label="查看大图：绿植插画"><svg><use href="#sc-plant"/></svg></button>
-              <button class="tile" type="button" data-view="sc-book" data-cap="示例图片 · 在读的书（原创插画占位）" aria-label="查看大图：书本插画"><svg><use href="#sc-book"/></svg></button>
-              <button class="tile" type="button" data-view="sc-coffee" data-cap="示例图片 · 咖啡（原创插画占位）" aria-label="查看大图：咖啡插画"><svg><use href="#sc-coffee"/></svg></button>
-              <button class="tile" type="button" data-view="sc-window" data-cap="示例图片 · 雨天的窗（原创插画占位）" aria-label="查看大图：窗户插画"><svg><use href="#sc-window"/></svg></button>
-              <button class="tile" type="button" data-view="sc-lamp" data-cap="示例图片 · 夜里的台灯（原创插画占位）" aria-label="查看大图：台灯插画"><svg><use href="#sc-lamp"/></svg></button>
-              <button class="tile" type="button" data-view="sc-bike" data-cap="示例图片 · 骑行（原创插画占位）" aria-label="查看大图：单车插画"><svg><use href="#sc-bike"/></svg></button>
-            </div>
-            <div class="meta">
-              <time>12月2日 09:15</time><span class="spacer"></span>
-              <div class="act-wrap">
-                <div class="pop" role="group" aria-label="互动操作">
-                  <button type="button" class="like-btn" aria-pressed="false"><svg><use href="#ic-heart"/></svg><span>赞</span></button>
-                  <button type="button" class="cmt-btn"><svg><use href="#ic-comment"/></svg><span>评论</span></button>
-                </div>
-                <span class="burst" aria-hidden="true"></span>
-              </div>
-            </div>
-            <div class="social">
-              <div class="likes"><span class="heart-ic"><svg><use href="#ic-heart"/></svg></span><span class="who" data-likes>阿哲，小林</span></div>
-              <div class="comments">
-                <p class="comment"><span class="who">阿哲：</span>九宫格凑满了，生活气息拉满。</p>
-                <p class="comment"><span class="who">小林：</span>晚霞那张是天台拍的吗？视野真好。</p>
-                <p class="comments-note">以上为示例评论</p>
-              </div>
-            </div>
-            <form class="comment-form">
-              <input type="text" placeholder="写评论…" aria-label="写评论" maxlength="120" />
-              <button class="send" type="submit">发表</button>
-            </form>
-            <p class="form-hint">本地预览：在这台设备上试发，不会保存、不会真的发布。</p>
-          </div>
-        </article>
-
-        <!-- 示例 5：纯文字 -->
-        <article class="post" data-post>
-          <div class="avatar"><svg><use href="#avatar-art"/></svg></div>
-          <div class="main">
-            <div class="name-row"><span class="name">江南小和</span><span class="badge">示例动态</span></div>
-            <p class="text">碎碎念就该是这样：不用长篇大论，想到什么记一句，配张图，或者干脆不配图，也很好。</p>
-            <div class="meta">
-              <time>11月30日 22:03</time><span class="spacer"></span>
-              <div class="act-wrap">
-                <div class="pop" role="group" aria-label="互动操作">
-                  <button type="button" class="like-btn" aria-pressed="false"><svg><use href="#ic-heart"/></svg><span>赞</span></button>
-                  <button type="button" class="cmt-btn"><svg><use href="#ic-comment"/></svg><span>评论</span></button>
-                </div>
-                <span class="burst" aria-hidden="true"></span>
-              </div>
-            </div>
-            <div class="social">
-              <div class="likes"><span class="heart-ic"><svg><use href="#ic-heart"/></svg></span><span class="who" data-likes>老周</span></div>
-              <div class="comments">
-                <p class="comment"><span class="who">老周：</span>同意，记录本身就是意义。</p>
-                <p class="comments-note">以上为示例评论</p>
-              </div>
-            </div>
-            <form class="comment-form">
-              <input type="text" placeholder="写评论…" aria-label="写评论" maxlength="120" />
-              <button class="send" type="submit">发表</button>
-            </form>
-            <p class="form-hint">本地预览：在这台设备上试发，不会保存、不会真的发布。</p>
-          </div>
-        </article>
-      </main>
-
-      <section class="notes" aria-label="版式说明">
-        <h2>这个版式包含什么</h2>
-        <ul>
-          <li>单列时间线：手机上全宽，桌面上居中一条窄栏，和朋友圈一样的读法。</li>
-          <li>图片三种排法都做了示例：1 张大图、4 张（2×2）、9 张九宫格，点任意一张可以放大看。</li>
-          <li>视频带封面和播放按钮，点开就在原地播放（本页为版式演示，播放的是示意动画）。</li>
-          <li>每条下面都有点赞和评论入口：点赞有爱心效果，评论可以当场试发一条看看样子。</li>
-          <li>本页所有文字、图片、评论都是示例占位，图片为原创插画；正式上线时换成你自己的真实内容即可。</li>
-        </ul>
-      </section>
-
-      <footer class="end">
-        <div class="line"></div>
-        碎碎念 · 设计小样<br />以上内容均为示例，不是真实动态
-      </footer>
-    </div>
-
-    <!-- 图片查看层 -->
-    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图片查看">
-      <button class="close" type="button" id="lbClose" aria-label="关闭">×</button>
-      <div class="stage" id="lbStage"></div>
-      <p class="cap" id="lbCap"></p>
-    </div>
-
-    <script>
-      (function () {
-        var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-        /* ---------- 点赞 / 评论 ---------- */
-        document.querySelectorAll("[data-post]").forEach(function (post) {
-          var likeBtn = post.querySelector(".like-btn");
-          var cmtBtn = post.querySelector(".cmt-btn");
-          var form = post.querySelector(".comment-form");
-          var hint = post.querySelector(".form-hint");
-          var burst = post.querySelector(".burst");
-          var likesWho = post.querySelector("[data-likes]");
-          var baseLikes = likesWho ? likesWho.textContent.trim() : "";
-          var liked = false;
-
-          function spawnHearts() {
-            if (reduceMotion || !burst) return;
-            for (var i = 0; i < 5; i++) {
-              var s = document.createElement("i");
-              s.innerHTML = '<svg><use href="#ic-heart-fill"/></svg>';
-              s.style.setProperty("--dx", (Math.random() * 44 - 22) + "px");
-              s.style.setProperty("--rot", (Math.random() * 36 - 18) + "deg");
-              s.style.animationDelay = (i * 70) + "ms";
-              burst.appendChild(s);
-              (function (node) { setTimeout(function () { node.remove(); }, 1600); })(s);
-            }
-          }
-
-          likeBtn.addEventListener("click", function () {
-            liked = !liked;
-            likeBtn.classList.toggle("liked", liked);
-            likeBtn.setAttribute("aria-pressed", liked ? "true" : "false");
-            likeBtn.querySelector("span").textContent = liked ? "取消" : "赞";
-            likeBtn.querySelector("use").setAttribute("href", liked ? "#ic-heart-fill" : "#ic-heart");
-            if (likesWho) {
-              likesWho.textContent = liked ? (baseLikes ? "我，" + baseLikes : "我") : baseLikes;
-            }
-            if (liked) spawnHearts();
-          });
-
-          cmtBtn.addEventListener("click", function () {
-            form.classList.add("open");
-            hint.classList.add("open");
-            var input = form.querySelector("input");
-            if (input) input.focus();
-          });
-
-          form.addEventListener("submit", function (e) {
-            e.preventDefault();
-            var input = form.querySelector("input");
-            var val = input.value.trim();
-            if (!val) return;
-            var box = post.querySelector(".comments");
-            var note = box.querySelector(".comments-note");
-            var p = document.createElement("p");
-            p.className = "comment";
-            var who = document.createElement("span");
-            who.className = "who";
-            who.textContent = "我：";
-            p.appendChild(who);
-            p.appendChild(document.createTextNode(val));
-            box.insertBefore(p, note);
-            input.value = "";
-          });
-        });
-
-        /* ---------- 图片放大 ---------- */
-        var lb = document.getElementById("lightbox");
-        var lbStage = document.getElementById("lbStage");
-        var lbCap = document.getElementById("lbCap");
-        document.querySelectorAll(".tile").forEach(function (tile) {
-          tile.addEventListener("click", function () {
-            var id = tile.getAttribute("data-view");
-            lbStage.innerHTML = '<svg viewBox="0 0 200 200" role="img" aria-label="' +
-              tile.getAttribute("data-cap") + '"><use href="#' + id + '"/></svg>';
-            lbCap.textContent = tile.getAttribute("data-cap");
-            lb.classList.add("open");
-          });
-        });
-        function closeLb() { lb.classList.remove("open"); lbStage.innerHTML = ""; }
-        document.getElementById("lbClose").addEventListener("click", closeLb);
-        lb.addEventListener("click", function (e) { if (e.target === lb) closeLb(); });
-        document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeLb(); });
-
-        /* ---------- 视频示意播放 ---------- */
-        document.querySelectorAll("[data-video]").forEach(function (box) {
-          var btn = box.querySelector(".play-btn");
-          var bar = box.querySelector(".progress i");
-          var durEl = box.querySelector("[data-dur]");
-          var total = 42, elapsed = 0, timer = null, playing = false;
-
-          function fmt(s) { return "0:" + (s < 10 ? "0" + s : s); }
-          function render() {
-            bar.style.width = (elapsed / total * 100) + "%";
-            durEl.textContent = playing || elapsed > 0 ? fmt(elapsed) + " / " + fmt(total) : fmt(total);
-          }
-          function stop() {
-            playing = false;
-            box.classList.remove("playing");
-            btn.setAttribute("aria-label", "播放示例视频");
-            if (timer) { clearInterval(timer); timer = null; }
-          }
-          btn.addEventListener("click", function () {
-            if (playing) { stop(); return; }
-            playing = true;
-            box.classList.add("playing");
-            btn.setAttribute("aria-label", "暂停示例视频");
-            timer = setInterval(function () {
-              elapsed += 1;
-              if (elapsed >= total) { elapsed = 0; stop(); }
-              render();
-            }, 1000);
-            render();
-          });
-          box.addEventListener("click", function (e) {
-            if (playing && e.target !== btn && !btn.contains(e.target)) stop();
-          });
-        });
-      })();
-    </script>
-  </body>
+  // 点图片放大查看
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lightbox-img');
+  document.querySelectorAll('.p-photos img').forEach(function (img) {
+    img.addEventListener('click', function () {
+      lbImg.src = img.getAttribute('data-full') || img.src;
+      lb.classList.add('open');
+    });
+  });
+  lb.addEventListener('click', function () { lb.classList.remove('open'); });
+})();
+</script>
+</body>
 </html>
