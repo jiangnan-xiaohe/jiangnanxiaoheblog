@@ -18,8 +18,8 @@
   .page { max-width: 640px; margin: 0 auto; background: #fff; min-height: 100vh; }
 
   /* ---- 封面 ---- */
-  .cover { position: relative; }
-  .cover img { display: block; width: 100%; aspect-ratio: 1170 / 1075; object-fit: cover; } /* 与微信朋友圈封面同比例（截图实测 1170x1075），之前 1170/840 太扁 */
+  .cover { position: relative; aspect-ratio: 1170 / 1075; overflow: hidden; } /* 封面比例锁在容器上（与微信朋友圈截图同比例），不依赖图片自身尺寸 */
+  .cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .cover .back {
     position: absolute; top: 14px; left: 14px; width: 34px; height: 34px;
     display: flex; align-items: center; justify-content: center;
@@ -115,7 +115,7 @@
 
   <!-- 封面 -->
   <header class="cover">
-    <img src="/images/moment-cover.jpg" alt="封面" width="1170" height="1552" fetchpriority="high" decoding="async">
+    <img src="/images/moment-cover.jpg" alt="封面" fetchpriority="high" decoding="async">
     <a class="back" href="/" aria-label="返回首页">&#8249;</a>
     <span class="camera" aria-hidden="true">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
