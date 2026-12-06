@@ -37,12 +37,13 @@ export function Swipe({ items, interval = 3000 }) {
           </span>
         )
 
+        const isInternal = item.url.startsWith('/')
         return item.url ? (
           <a
             key={index}
             href={item.url}
-            target='_blank'
-            rel='noopener noreferrer'
+            target={isInternal ? '_self' : '_blank'}
+            rel={isInternal ? undefined : 'noopener noreferrer'}
             tabIndex={active ? 0 : -1}
             aria-hidden={!active}
             className={className}
