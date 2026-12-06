@@ -115,6 +115,22 @@ export function Swipe({ items, interval = 3000 }) {
           color: var(--heo-color-primary);
         }
 
+        /* 夜间模式：文字和小圆点都改白色 */
+        html.dark .highlight-text,
+        body.dark .highlight-text {
+          color: #fff;
+        }
+
+        html.dark .highlight-dot,
+        body.dark .highlight-dot {
+          background: #fff;
+        }
+
+        html.dark .highlight-dot::after,
+        body.dark .highlight-dot::after {
+          border-color: #fff;
+        }
+
         .highlight-dot {
           display: inline-block;
           width: 7px;
