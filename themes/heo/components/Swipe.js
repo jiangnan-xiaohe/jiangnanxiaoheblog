@@ -115,19 +115,18 @@ export function Swipe({ items, interval = 3000 }) {
           color: var(--heo-color-primary);
         }
 
-        /* 夜间模式：文字和小圆点都改白色 */
-        html.dark .highlight-text,
-        body.dark .highlight-text {
+        /* 夜间模式：文字、小圆点和呼吸圈都改白色。
+           必须用 :global(.dark)，styled-jsx 会给普通选择器加作用域后缀，
+           直接写 html.dark / body.dark 匹配不到，之前那版就是这么失效的 */
+        :global(.dark) .highlight-text {
           color: #fff;
         }
 
-        html.dark .highlight-dot,
-        body.dark .highlight-dot {
+        :global(.dark) .highlight-dot {
           background: #fff;
         }
 
-        html.dark .highlight-dot::after,
-        body.dark .highlight-dot::after {
+        :global(.dark) .highlight-dot::after {
           border-color: #fff;
         }
 
