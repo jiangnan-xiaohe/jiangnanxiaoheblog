@@ -32,14 +32,9 @@ export function Swipe({ items, interval = 3000 }) {
             : 'translate-y-full slide-out pointer-events-none'
         }`
         const title = (
-          <span
-            className={`block w-full min-w-0 truncate text-center md:w-auto md:min-w-max md:overflow-visible ${
-              item.highlight
-                ? 'bg-gradient-to-r from-amber-500 via-rose-500 to-violet-500 bg-clip-text text-transparent motion-safe:animate-pulse'
-                : ''
-            }`}
-          >
-            {item.title}
+          <span className='block w-full min-w-0 truncate text-center md:w-auto md:min-w-max md:overflow-visible'>
+            {item.highlight && <span className='highlight-dot' aria-hidden='true' />}
+            <span className={item.highlight ? 'highlight-text' : ''}>{item.title}</span>
           </span>
         )
 
@@ -113,6 +108,44 @@ export function Swipe({ items, interval = 3000 }) {
           }
           to {
             transform: translateY(0);
+          }
+        }
+
+        .highlight-text {
+          color: var(--heo-color-primary);
+        }
+
+        .highlight-dot {
+          display: inline-block;
+          width: 7px;
+          height: 7px;
+          border-radius: 9999px;
+          background: var(--heo-color-primary);
+          margin-right: 8px;
+          vertical-align: middle;
+          position: relative;
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+          .highlight-dot::after {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 9999px;
+            border: 1px solid var(--heo-color-primary);
+            animation: dot-ping 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+          }
+        }
+
+        @keyframes dot-ping {
+          0% {
+            transform: scale(0.6);
+            opacity: 0.9;
+          }
+          80%,
+          100% {
+            transform: scale(1.7);
+            opacity: 0;
           }
         }
 
