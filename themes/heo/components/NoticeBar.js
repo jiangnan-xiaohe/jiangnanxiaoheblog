@@ -35,9 +35,15 @@ export function NoticeBar() {
         <div className='min-w-0 flex-1 mx-2 md:mx-0 h-full hover:text-[var(--heo-color-primary)] dark:hover:text-[var(--heo-color-accent)] flex justify-center items-center'>
           <Swipe items={notices} interval={interval} />
         </div>
-        <div className='shrink-0' aria-hidden='true'>
-          <ArrowRightCircle className={'w-5 h-5'} />
-        </div>
+        {notices[0]?.url ? (
+          <a href={notices[0].url} className='shrink-0' aria-label='前往我的朋友圈'>
+            <ArrowRightCircle className={'w-5 h-5'} />
+          </a>
+        ) : (
+          <div className='shrink-0' aria-hidden='true'>
+            <ArrowRightCircle className={'w-5 h-5'} />
+          </div>
+        )}
       </div>
     </div>
   )
