@@ -18,7 +18,7 @@
   .page { max-width: 640px; margin: 0 auto; background: #fff; min-height: 100vh; }
 
   /* ---- 封面 ---- */
-  .cover { position: relative; aspect-ratio: 1170 / 1075; overflow: hidden; } /* 封面比例锁在容器上（与微信朋友圈截图同比例），不依赖图片自身尺寸 */
+  .cover { position: relative; aspect-ratio: 1170 / 1075; } /* 封面比例锁在容器上（与微信朋友圈截图同比例），不依赖图片自身尺寸；不能加 overflow:hidden，否则会裁掉伸出底边的头像 */
   .cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .cover .back {
     position: absolute; top: 14px; left: 14px; width: 34px; height: 34px;
