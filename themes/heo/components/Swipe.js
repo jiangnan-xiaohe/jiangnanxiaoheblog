@@ -32,7 +32,13 @@ export function Swipe({ items, interval = 3000 }) {
             : 'translate-y-full slide-out pointer-events-none'
         }`
         const title = (
-          <span className='block w-full min-w-0 truncate text-center md:w-auto md:min-w-max md:overflow-visible'>
+          <span
+            className={`block w-full min-w-0 truncate text-center md:w-auto md:min-w-max md:overflow-visible ${
+              item.highlight
+                ? 'bg-gradient-to-r from-amber-500 via-rose-500 to-violet-500 bg-clip-text text-transparent motion-safe:animate-pulse'
+                : ''
+            }`}
+          >
             {item.title}
           </span>
         )
