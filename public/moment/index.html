@@ -55,6 +55,12 @@
   .post .p-name { color: #576b95; font-size: 16px; font-weight: 600; line-height: 1.4; }
   .post .p-text { font-size: 16px; line-height: 1.65; margin-top: 2px; word-break: break-word; }
   .post .p-photos { margin-top: 10px; }
+  .post .p-photos { position: relative; }
+  .post .sound-hint {
+    position: absolute; left: 8px; bottom: 8px; z-index: 2;
+    background: rgba(0,0,0,.65); color: #fff; font-size: 13px;
+    padding: 6px 12px; border-radius: 20px;
+  }
   .post .p-photos img { display: block; width: 62%; max-width: 340px; border-radius: 4px; cursor: zoom-in; }
   .post .p-photos video { display: block; width: 62%; max-width: 340px; border-radius: 4px; background: #000; }
   .post .p-meta { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; }
@@ -127,7 +133,7 @@
         <div class="p-name">江南小和</div>
         <p class="p-text">发现 Muse 确实很好用，它真很好地解决了执行力差的痛点</p>
         <div class="p-photos">
-          <video src="/videos/moment-video1.mp4" poster="/videos/moment-video1-poster.jpg" controls muted loop playsinline preload="metadata"></video>
+          <video src="/videos/moment-video1.mp4" poster="/videos/moment-video1-poster.jpg" controls loop playsinline preload="metadata"></video>
         </div>
         <div class="p-meta">
           <span class="p-time">刚刚</span>
@@ -212,18 +218,39 @@
     });
   });
 
-  // 视频：滑到视野里自动静音播放，滑走暂停；点视频或控制条可开声音
+  // 视频：滑到视野里就带声音自动播放，滑走暂停。
+  // 浏览器有个硬规矩：读者还没点过页面时不许自动出声，硬播会被拦住；
+  // 所以先尝试带声音播，被拦住就先静音播，并显示“点击开声音”，点一下就有声。
   var videos = document.querySelectorAll('.p-photos video');
-  videos.forEach(function (v) {
-    v.muted = true;
-    v.addEventListener('click', function () { v.muted = !v.muted; });
-  });
+  function showSoundHint(v) {
+    var hint = v.parentElement.querySelector('.sound-hint');
+    if (hint) return;
+    hint = document.createElement('button');
+    hint.type = 'button';
+    hint.className = 'sound-hint';
+    hint.textContent = '点击开声音';
+    hint.addEventListener('click', function (ev) {
+      ev.stopPropagation();
+      v.muted = false;
+      v.play().catch(function () {});
+      hint.remove();
+    });
+    v.parentElement.appendChild(hint);
+  }
   if ('IntersectionObserver' in window && videos.length) {
     var vo = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         var v = e.target;
         if (e.intersectionRatio >= 0.5) {
-          v.play().catch(function () {});
+          v.muted = false;
+          var pr = v.play();
+          if (pr && pr.catch) {
+            pr.catch(function () {
+              v.muted = true;
+              v.play().catch(function () {});
+              showSoundHint(v);
+            });
+          }
         } else {
           v.pause();
         }
