@@ -56,6 +56,7 @@
   .post .p-text { font-size: 16px; line-height: 1.65; margin-top: 2px; word-break: break-word; }
   .post .p-photos { margin-top: 10px; }
   .post .p-photos img { display: block; width: 62%; max-width: 340px; border-radius: 4px; cursor: zoom-in; }
+  .post .p-photos video { display: block; width: 62%; max-width: 340px; border-radius: 4px; background: #000; }
   .post .p-meta { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; }
   .post .p-time { color: #999; font-size: 13px; }
   .post .p-actions { display: flex; gap: 6px; }
@@ -120,6 +121,42 @@
   <!-- 动态 -->
   <main class="feed" id="feed">
 
+    <article class="post" data-post="1">
+      <span class="p-avatar"><img src="/images/moment-avatar.jpg" alt="江南小和"></span>
+      <div class="p-body">
+        <div class="p-name">江南小和</div>
+        <p class="p-text">发现 Muse 确实很好用，它真很好地解决了执行力差的痛点</p>
+        <div class="p-photos">
+          <video src="/videos/moment-video1.mp4" poster="/videos/moment-video1-poster.jpg" controls playsinline preload="metadata"></video>
+        </div>
+        <div class="p-meta">
+          <span class="p-time">刚刚</span>
+          <span class="p-actions">
+            <button type="button" class="like-btn" aria-label="点赞">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              <span>赞</span>
+            </button>
+            <button type="button" class="comment-btn" aria-label="评论">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              <span>评论</span>
+            </button>
+          </span>
+        </div>
+        <div class="p-social">
+          <div class="p-likes">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-names">云帆出海，大米跨境，阿远</span><span class="more"> 等 12 人</span>
+          </div>
+          <div class="p-comments">
+            <div class="c"><b>云帆出海</b>：执行力差这个痛点，戳中了</div>
+            <div class="c"><b>大米跨境</b>：同款感受，用了就回不去了</div>
+          </div>
+        </div>
+        <div class="p-comment-box">
+          <input type="text" placeholder="评论" aria-label="写评论">
+          <button type="button" class="send-btn">发送</button>
+        </div>
+      </div>
+    </article>
 
   </main>
 
