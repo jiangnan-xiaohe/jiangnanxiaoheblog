@@ -38,7 +38,8 @@ export function Swipe({ items, interval = 3000 }) {
           </span>
         )
 
-        const isInternal = item.url.startsWith('/')
+        const isInternal =
+          typeof item.url === 'string' && item.url.startsWith('/')
         return item.url ? (
           <a
             key={index}

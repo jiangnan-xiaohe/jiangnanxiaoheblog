@@ -17,6 +17,9 @@ const notices = [
   { title: '第二条通知完整内容', url: '/second' }
 ]
 
+// NoticeBar also renders the right-arrow link, so query the notice link by title.
+const getNoticeLink = title => screen.getByRole('link', { name: title })
+
 beforeEach(() => {
   jest.useFakeTimers()
   siteConfig.mockImplementation((key, fallback, config) =>
@@ -31,12 +34,14 @@ afterEach(() => {
 
 it('preserves the default 3000 ms interval and link destination', () => {
   render(<NoticeBar />)
-  expect(screen.getByRole('link')).toHaveAttribute('href', '/first')
-  expect(screen.getByRole('link')).toHaveAttribute('rel', 'noopener noreferrer')
+  expect(getNoticeLink(notices[0].title)).toHaveAttribute('href', '/first')
+  // Internal notice links stay in the same tab and need no rel hardening.
+  expect(getNoticeLink(notices[0].title)).toHaveAttribute('target', '_self')
+  expect(getNoticeLink(notices[0].title)).not.toHaveAttribute('rel')
   act(() => jest.advanceTimersByTime(2999))
-  expect(screen.getByRole('link')).toHaveTextContent(notices[0].title)
+  expect(getNoticeLink(notices[0].title)).toHaveTextContent(notices[0].title)
   act(() => jest.advanceTimersByTime(1))
-  expect(screen.getByRole('link')).toHaveTextContent(notices[1].title)
+  expect(getNoticeLink(notices[1].title)).toHaveTextContent(notices[1].title)
 })
 
 it('accepts a Notion JSON notice list and string interval', () => {
@@ -45,9 +50,9 @@ it('accepts a Notion JSON notice list and string interval', () => {
   )
   render(<NoticeBar />)
   act(() => jest.advanceTimersByTime(4999))
-  expect(screen.getByRole('link')).toHaveAttribute('href', '/first')
+  expect(getNoticeLink(notices[0].title)).toHaveAttribute('href', '/first')
   act(() => jest.advanceTimersByTime(1))
-  expect(screen.getByRole('link')).toHaveAttribute('href', '/second')
+  expect(getNoticeLink(notices[1].title)).toHaveAttribute('href', '/second')
 })
 
 it.each([0, -100, '', 'invalid', Infinity, NaN, 2147483648, true, {}])(
@@ -58,9 +63,9 @@ it.each([0, -100, '', 'invalid', Infinity, NaN, 2147483648, true, {}])(
     )
     render(<NoticeBar />)
     act(() => jest.advanceTimersByTime(2999))
-    expect(screen.getByRole('link')).toHaveAttribute('href', '/first')
+    expect(getNoticeLink(notices[0].title)).toHaveAttribute('href', '/first')
     act(() => jest.advanceTimersByTime(1))
-    expect(screen.getByRole('link')).toHaveAttribute('href', '/second')
+    expect(getNoticeLink(notices[1].title)).toHaveAttribute('href', '/second')
   }
 )
 
